@@ -1,0 +1,1479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub | Learn Smarter</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f7fc;color:#26334a}
+header{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000010}
+.logo{font-size:25px;font-weight:bold;color:#2463eb;cursor:pointer}
+nav a{text-decoration:none;color:#26334a;margin-left:20px;font-weight:bold;cursor:pointer}
+.hero{background:#2463eb;color:white;padding:60px 8%;text-align:center}
+.hero h1{font-size:40px;margin-bottom:15px}
+.hero p{margin-bottom:22px}
+.search{padding:13px;width:90%;max-width:450px;border:0;border-radius:8px;font-size:16px}
+.container{padding:40px 8%}
+.section-title{margin-bottom:22px;font-size:28px}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.subject-card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 12px #00000010;cursor:pointer;transition:.2s}
+.subject-card:hover{transform:translateY(-5px)}
+.subject-card h3{color:#2463eb;margin:12px 0}
+.subject-icon{font-size:35px}
+button{background:#2463eb;color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer;margin-top:12px}
+button:hover{background:#1749b8}
+.page{background:white;padding:30px;border-radius:12px;box-shadow:0 3px 12px #00000010}
+.back{color:#2463eb;cursor:pointer;display:inline-block;margin-bottom:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}
+.tabs button{background:#e8eefc;color:#2463eb}
+.tabs button.active{background:#2463eb;color:white}
+.lesson p{line-height:1.8;margin:15px 0}
+.question{background:#f4f7fc;padding:18px;margin:15px 0;border-radius:8px}
+.question label{display:block;margin:12px 0;cursor:pointer}
+input[type=text],textarea,select{width:100%;padding:12px;border:1px solid #ccd4e2;border-radius:7px;margin:10px 0;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+input[type=radio]{margin-right:8px}
+.result{margin-top:20px;padding:18px;background:#e8f5e9;border-radius:8px;font-weight:bold;line-height:1.8}
+.wrong{background:#fff0f0;border-left:4px solid #e04444;padding:12px;margin-top:12px;border-radius:5px}
+.correct{color:#168344;font-weight:bold;margin-top:10px}
+.muted{color:#68758b;margin-top:8px}
+.form-box{background:#f4f7fc;padding:20px;border-radius:10px;margin-top:20px}
+footer{background:#17243b;color:white;text-align:center;padding:25px;margin-top:50px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.header-actions button{margin:0}
+.avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;background:#e8eefc;border:3px solid #2463eb}.profile-identity{display:flex;align-items:center;gap:14px}.settings-card{max-width:700px;margin:35px auto}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #e2e8f0}.settings-row button{margin:0}.player-turn{border:2px solid #2463eb;background:#eef4ff;padding:18px;border-radius:10px;margin:15px 0}.timer{font-size:30px;font-weight:bold;color:#d94343}.versus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.score-card{background:#f4f7fc;padding:18px;border-radius:10px;text-align:center}
+body.dark{background:#111827;color:#e5e7eb}body.dark header,body.dark .page,body.dark .profile-panel,body.dark .subject-card,body.dark .form-box,body.dark .settings-card{background:#1f2937;color:#e5e7eb}body.dark nav a{color:#e5e7eb}body.dark .question,body.dark .profile-stats span,body.dark .score-card{background:#273449;color:#e5e7eb}body.dark input,body.dark textarea,body.dark select{background:#111827;color:#e5e7eb;border-color:#4b5563}body.dark .muted{color:#aab5c5}body.dark .tabs button{background:#374151;color:#bfdbfe}body.dark .player-turn{background:#1e3a5f}body.dark .settings-row{border-color:#374151}
+@media(max-width:600px){header{padding:15px 5%}nav a{margin-left:8px;font-size:14px}.hero h1{font-size:30px}.container{padding:30px 5%}.page{padding:20px}}
+
+.profile-panel{background:white;padding:24px;border-radius:12px;margin-bottom:28px;box-shadow:0 3px 12px #00000010}
+.profile-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center}
+.rank-name{font-size:25px;color:#2463eb;font-weight:bold;margin:8px 0}
+.progress-track{height:12px;background:#e8eefc;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:#2463eb;border-radius:20px}
+.profile-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:15px}
+.profile-stats span{background:#f4f7fc;padding:10px 14px;border-radius:8px}
+.subject-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.subject-actions button{margin-top:0}
+button.secondary{background:#68758b}button.danger{background:#d94343}button.small{padding:8px 12px;font-size:13px}
+.edit-box{background:#fff8e8;padding:20px;border-radius:10px;margin-top:20px}
+.cosmetic-list{margin-top:12px;color:#526078;line-height:1.7}
+.rank-details{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:16px}.rank-details summary{cursor:pointer;font-weight:800;color:var(--brand)}.rank-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin-top:14px}.rank-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--canvas)}.rank-item.current{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}body.dark .rank-details{background:#1f2937;border-color:#374151}body.dark .rank-item{background:#273449;border-color:#46536a;color:#edf2fb}
+
+
+/* StudyHub professional refresh */
+:root{--brand:#3157d5;--brand-dark:#223fa8;--ink:#17233b;--muted:#66738a;--surface:#fff;--canvas:#f3f6fc;--line:#e4e9f2;--accent:#eaf0ff}
+body{background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:20;padding:14px clamp(18px,6vw,88px);background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 5px 22px #17233b0a}
+.logo{font-size:27px;letter-spacing:-1.2px;color:var(--brand);font-weight:850}
+.header-actions{gap:12px}nav a{font-size:14px;color:#40506b;padding:9px 10px;border-radius:9px}nav a:hover{background:var(--accent);color:var(--brand)}
+button{background:var(--brand);border-radius:10px;padding:11px 17px;font-weight:700;transition:transform .16s,background .16s,box-shadow .16s;box-shadow:0 4px 10px #3157d51c}
+button:hover{background:var(--brand-dark);transform:translateY(-1px)}button.secondary{background:#e9eef8;color:#35445f;box-shadow:none}button.danger{background:#fff0f0;color:#c13a43;box-shadow:none}
+.hero{background:radial-gradient(circle at 80% 15%,#6385f0 0,transparent 30%),linear-gradient(125deg,#182b63,#3157d5 62%,#4d72e7);padding:76px 8% 70px;text-align:left;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff30;border-radius:50%;right:7%;top:-130px;box-shadow:0 0 0 35px #ffffff0a,0 0 0 75px #ffffff08}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-1.8px;max-width:720px;line-height:1.08;margin-bottom:16px}.hero p{font-size:17px;color:#e4eaff;max-width:620px;margin-bottom:26px}.search{border-radius:12px;max-width:520px;padding:15px 17px;box-shadow:0 8px 24px #10245b35;position:relative;z-index:1}
+.container{padding:38px clamp(18px,6vw,88px)}.section-title{font-size:26px;letter-spacing:-.5px;margin:26px 0 18px}
+.subject-grid{grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:17px}.subject-card{border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #17233b08;transition:transform .18s,box-shadow .18s,border-color .18s}.subject-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #17233b12;border-color:#c8d5ff}.subject-card h3{font-size:18px;color:var(--ink);margin:12px 0 5px}.subject-card p{color:var(--muted);font-size:14px;min-height:42px}.subject-icon{width:52px;height:52px;display:grid;place-items:center;background:#eef2ff;border-radius:14px;font-size:29px}
+.profile-panel,.page,.form-box,.settings-card{border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 24px #17233b08}.profile-panel{padding:25px}.page{padding:30px}.form-box{background:#fff;padding:25px}.profile-stats span{border:1px solid var(--line);background:#f7f9fd}.rank-name{color:var(--brand)}
+input[type=text],input[type=file],textarea,select{border:1px solid #d6deeb;border-radius:10px;padding:13px;background:#fff}input:focus,textarea:focus,select:focus{outline:3px solid #3157d51c;border-color:#7894ee}
+.tabs button{border-radius:10px}.question{border:1px solid var(--line);border-radius:12px;background:#f8faff}.result{border:1px solid #cce9d5;border-radius:12px}.muted{color:var(--muted)}footer{margin-top:55px;background:#14213d;padding:28px}
+.upload-panel{background:linear-gradient(135deg,#f8faff,#edf2ff);border:1px solid #dbe4ff;border-radius:17px;padding:25px;margin:26px 0}.upload-drop{border:2px dashed #a9b9e9;border-radius:14px;padding:26px;text-align:center;background:#fff}.upload-drop input{max-width:100%}.file-status{padding:12px;border-radius:10px;background:#edf2ff;color:#2946a6;margin-top:12px}.file-quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+body.dark{--canvas:#111827;--ink:#edf2fb;--muted:#aab5c5;--surface:#1f2937;--line:#374151;background:#111827;color:#edf2fb}body.dark header{background:rgba(31,41,55,.95);border-color:#374151}body.dark .subject-card,body.dark .profile-panel,body.dark .page,body.dark .form-box,body.dark .settings-card{background:#1f2937;border-color:#374151}body.dark .subject-card h3{color:#edf2fb}body.dark .subject-card p{color:#aab5c5}body.dark .subject-icon,body.dark .upload-panel{background:#273449}body.dark .upload-drop{background:#1f2937;border-color:#53658a}body.dark input,body.dark textarea,body.dark select{background:#111827;color:#edf2fb;border-color:#4b5563}body.dark .question,body.dark .score-card{background:#273449;border-color:#374151}body.dark .profile-stats span{background:#273449;border-color:#374151}body.dark .file-status{background:#273449;color:#cbd8ff}body.dark .result{background:#18352b!important;border-color:#286447!important;color:#e8fff2!important}body.dark .result h2,body.dark .result p{color:#e8fff2!important}body.dark .wrong{background:#44252b!important;border-left-color:#ff7777!important;color:#ffe7e7!important}body.dark .wrong p,body.dark .wrong b{color:#ffe7e7!important}body.dark .question{color:#edf2fb}body.dark .question h3,body.dark .question label,body.dark .question p{color:#edf2fb}body.dark .correct{color:#7ee2a8!important}body.dark #uploadedQuizResult,body.dark #quizResult{color:#edf2fb}body.dark #uploadedQuizResult h2,body.dark #quizResult h2{color:#edf2fb}
+@media(max-width:650px){header{align-items:flex-start;gap:10px;flex-direction:column}.header-actions{width:100%;justify-content:space-between}.hero{padding:55px 6%}.hero:after{right:-180px}.profile-top{align-items:flex-start}.container{padding:26px 5%}.page{padding:20px}}
+
+
+.auth-wrap{min-height:72vh;display:flex;align-items:center;justify-content:center;padding:34px 18px;background:var(--canvas)}
+.auth-card{width:100%;max-width:460px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 12px 35px #17233b12}
+.auth-card h1{margin-bottom:8px;color:var(--ink)}.auth-card p{color:var(--muted);margin-bottom:18px}
+.auth-card label{display:block;font-weight:700;margin-top:13px}.auth-card input{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;margin:7px 0;font-size:15px;background:var(--surface);color:var(--ink)}
+.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.auth-message{margin-top:14px;padding:12px;border-radius:9px;background:var(--accent);color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.auth-account{padding:14px;background:var(--canvas);border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow-wrap:anywhere}
+
+
+.auth-only{min-height:100vh;background:linear-gradient(135deg,#eef2ff,#f7f9fd)}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.auth-card{max-width:430px}
+.auth-card .logo{margin-bottom:26px}
+.auth-card h1{font-size:30px;letter-spacing:-.8px}
+.auth-card .auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.auth-card .auth-actions button{flex:1}
+.auth-card button:disabled{opacity:.65;cursor:wait;transform:none}
+
+
+/* Keep navigation out of the way during active games. */
+#siteHeader.game-mode nav,#siteHeader.game-mode .header-actions>button:not(:last-child){display:none!important}
+#siteHeader.game-mode .logo{pointer-events:none;cursor:default}
+#siteHeader.game-mode{position:sticky;top:0;z-index:1000}
+
+/* Notes Studio writing desk */
+.notes-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;margin-top:18px}.notes-sidebar,.notes-editor,.lab-panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px}.notes-list{display:grid;gap:8px;margin-top:12px}.note-item{padding:11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--canvas)}.note-item.active{border-color:var(--brand);background:var(--accent)}.note-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.note-toolbar button{margin:0;padding:8px 11px}.note-toolbar input[type=color]{width:40px;height:38px;padding:3px}.note-title{font-size:24px;font-weight:800;border:0!important;padding:7px 0!important;background:transparent!important}.note-content{min-height:390px;padding:18px;border:1px solid var(--line);border-radius:12px;outline:none;line-height:1.75;background:var(--surface);overflow-wrap:anywhere}.note-content img{max-width:100%;height:auto;border-radius:9px;display:inline-block;resize:both;overflow:auto;cursor:pointer}.note-content img:focus{outline:2px solid var(--brand)}.note-content:empty:before{content:'Start writing your notes here...';color:#98a3b6}.notes-actions{display:flex;gap:8px;flex-wrap:wrap}.notes-actions button{margin:0}.lab-hint{font-size:13px;color:var(--muted);margin-top:8px}.quiz-topline{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;font-weight:700;margin:4px 0 8px}.quiz-progress{height:7px;background:var(--line);border-radius:20px;overflow:hidden;margin-bottom:16px}.quiz-progress div{height:100%;width:0;background:var(--brand);transition:width .2s}.quiz-question-meta{font-size:11px;letter-spacing:1px;font-weight:800;color:var(--brand);margin-bottom:7px}
+body.dark .note-item{background:#273449;color:#edf2fb}body.dark .note-item.active{background:#1e3a5f}
+@media(max-width:800px){.notes-layout{grid-template-columns:1fr}.notes-sidebar{order:2}}
+
+
+.paper-scroll{height:min(76vh,900px);min-height:520px;overflow:auto;background:#dce3ef;border:1px solid var(--line);border-radius:12px;padding:18px}.paper-sheet{position:relative;min-height:1500px;width:min(100%,900px);margin:0 auto;background-color:#fff;background-image:linear-gradient(#e8eef8 1px,transparent 1px);background-size:100% 32px;box-shadow:0 5px 22px #17233b18;color:#17233b}.note-content{position:relative;z-index:1;min-height:1500px;border:0;border-radius:0;padding:26px 38px;background:transparent;color:#17233b;line-height:32px;font-size:17px;overflow:visible}.note-content:empty:before{content:'Start writing your explanation here...';color:#98a3b6}.note-content img{max-width:100%;height:auto;resize:both;overflow:auto;vertical-align:middle;cursor:pointer}.note-content img:focus{outline:2px solid #3157d5}#noteDrawCanvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;touch-action:none}.paper-sheet.drawing #noteDrawCanvas{pointer-events:auto;cursor:crosshair}.paper-sheet.drawing .note-content{pointer-events:none}.note-toolbar label{gap:4px}
+.note-editor-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.note-top-actions{display:flex;gap:7px;flex-wrap:wrap}.note-paper-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.note-paper-controls label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}.note-paper-controls select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+.note-image-wrap{display:inline-block;position:relative;vertical-align:middle;width:360px;height:240px;max-width:none;min-width:70px;min-height:50px;border:1px solid transparent;box-sizing:border-box;touch-action:none;user-select:none;cursor:grab;margin:4px 8px 4px 0}.note-image-wrap.selected{border:2px solid #1746bd;box-shadow:0 0 0 3px #1746bd33}.note-image-wrap img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;pointer-events:none;user-select:none;border-radius:0}.note-image-resize{position:absolute;width:16px;height:16px;right:-8px;bottom:-8px;border:2px solid white;border-radius:4px;background:#3157d5;box-shadow:0 1px 5px #0005;cursor:nwse-resize;touch-action:none;z-index:5}.note-image-wrap.is-moving{opacity:.92;z-index:10}.note-image-delete{position:absolute;right:-10px;top:-11px;width:25px;height:25px;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;background:#b42318!important;color:#fff!important;font-weight:900;line-height:20px;cursor:pointer;z-index:8;box-shadow:0 1px 5px #0006}.note-toolbar,.note-paper-controls{background:#d9e1ee;border:1px solid #8998ad;border-radius:10px;padding:8px}.note-toolbar button,.note-paper-controls select{background:#26364d!important;color:#fff!important;border:1px solid #101d30!important}.note-paper-controls label{color:#26364d!important;font-weight:700}.note-toolbar button:hover{background:#10233d!important}.note-content.drag-ready{outline:2px dashed #3157d5;outline-offset:-4px}
+.paper-sheet.paper-plain{background-image:none!important}.paper-sheet.paper-ruled{background-image:linear-gradient(#dce7f5 1px,transparent 1px)!important;background-size:100% 32px!important}.paper-sheet.paper-grid{background-image:linear-gradient(#dce7f5 1px,transparent 1px),linear-gradient(90deg,#dce7f5 1px,transparent 1px)!important;background-size:24px 24px!important}.paper-sheet.paper-graph{background-image:linear-gradient(#cbd9ee 1px,transparent 1px),linear-gradient(90deg,#cbd9ee 1px,transparent 1px)!important;background-size:16px 16px!important}.paper-sheet.paper-dotted{background-image:radial-gradient(#b8c8df 1px,transparent 1px)!important;background-size:18px 18px!important}
+.notes-editor:fullscreen{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;margin:0;padding:8px 12px 10px;border:0;border-radius:0;overflow:hidden;display:flex;flex-direction:column;gap:5px;background:#e8edf5;z-index:99990}.notes-editor:fullscreen .note-editor-top{flex:0 0 auto;margin:0;gap:5px}.notes-editor:fullscreen .note-title{font-size:18px!important;max-width:28vw}.notes-editor:fullscreen .note-top-actions{gap:4px}.notes-editor:fullscreen .note-top-actions button{font-size:11px;padding:4px 7px;min-height:28px}.notes-editor:fullscreen .note-toolbar,.notes-editor:fullscreen .note-paper-controls{font-size:11px;padding:3px 5px;margin:1px 0;gap:4px;border-radius:7px}.notes-editor:fullscreen .note-toolbar button,.notes-editor:fullscreen .note-paper-controls select{font-size:11px;padding:3px 6px;min-height:25px}.notes-editor:fullscreen .note-toolbar label,.notes-editor:fullscreen .note-paper-controls label{font-size:11px;padding:3px 5px!important}.notes-editor:fullscreen .note-toolbar input[type=color],.notes-editor:fullscreen .note-paper-controls input[type=color]{width:25px;height:23px}.notes-editor:fullscreen .note-paper-controls span{display:none}.notes-editor:fullscreen #noteMetaFields{display:none!important}.notes-editor:fullscreen .note-toolbar,.notes-editor:fullscreen .note-paper-controls{margin:3px 0;padding:5px;gap:5px}.notes-editor:fullscreen .note-toolbar button{padding:6px 9px}.notes-editor:fullscreen .note-paper-controls{flex:0 0 auto}.notes-editor:fullscreen #noteDrawingToolbar{flex:0 0 auto}.notes-editor:fullscreen .paper-scroll{flex:1 1 auto;height:auto;min-height:0;max-height:none;width:100%;padding:0 8px 8px;border:0;border-radius:8px;background:#dce3ef;overflow:auto}.notes-editor:fullscreen .paper-sheet{width:100%;max-width:none;min-height:1800px;margin:0;box-shadow:none}.notes-editor:fullscreen .note-content{min-height:1800px}.notes-editor:fullscreen .notes-actions{flex:0 0 auto;padding:3px 0}.notes-editor:fullscreen .note-fullscreen-exit{display:inline-flex!important}.notes-editor:fullscreen .note-toolbar.collapsed,.notes-editor:fullscreen .note-paper-controls.collapsed,#noteDrawingToolbar.collapsed{display:flex!important;min-height:25px!important}
+.crop-modal{position:fixed;inset:0;background:#101827dd;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}.crop-card{background:#fff;color:#17233b;border-radius:14px;padding:16px;width:min(900px,96vw);max-height:92vh;display:flex;flex-direction:column;gap:12px}.crop-image-stage{height:min(65vh,620px);min-height:220px}.crop-image-stage img{display:block;max-width:100%;max-height:100%}.crop-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:800px){.notes-editor:fullscreen .paper-scroll{height:calc(100vh - 390px)}.note-content{padding:20px}}
+
+
+
+/* Notes Studio layout refinement */
+.note-toolbar button.active-tool{background:#0b57d0!important;border-color:#063d9c!important;box-shadow:0 0 0 2px #0b57d044!important;color:#fff!important}
+.note-toolbar button:focus-visible,.note-top-actions button:focus-visible{outline:2px solid #f2b705!important;outline-offset:2px!important}
+#notesEditorPanel{min-width:0}
+.note-editor-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.note-top-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.note-top-actions button{font-size:12px!important;padding:5px 8px!important;min-height:28px!important;margin:0!important}
+.note-title{font-size:19px!important;max-width:260px}
+.note-toolbar,.note-paper-controls{display:flex;align-items:center;gap:5px!important;flex-wrap:wrap;padding:5px 7px!important;margin:4px 0!important;min-height:0}
+.note-toolbar button,.note-paper-controls button{font-size:12px!important;padding:5px 8px!important;min-height:27px!important;margin:0!important}
+.note-toolbar label,.note-paper-controls label{font-size:12px!important;padding:4px 6px!important;margin:0!important}
+.note-toolbar input[type=color],.note-paper-controls input[type=color]{width:24px!important;height:22px!important}
+.note-paper-controls select{font-size:12px!important;padding:4px 7px!important;min-height:27px!important}
+.tool-collapse{background:#13243b!important;color:#fff!important;border:1px solid #071426!important;border-radius:7px!important;font-weight:900;min-width:27px;min-height:27px;padding:2px 7px!important;cursor:pointer}
+.note-toolbar.collapsed,.note-paper-controls.collapsed{min-height:28px!important;padding:2px 5px!important}
+.note-toolbar.collapsed>*:not(.tool-collapse),.note-paper-controls.collapsed>*:not(.tool-collapse){display:none!important}
+.tool-collapse[aria-expanded="false"]{background:#3157d5!important}
+.note-top-actions #noteSaveStatus{font-size:11px;color:#24436a;font-weight:700;white-space:nowrap}
+.note-image-wrap{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.note-image-wrap .note-image-resize,.note-image-wrap .note-image-delete{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease}
+.note-image-wrap.selected .note-image-resize,.note-image-wrap.selected .note-image-delete{opacity:1;visibility:visible;pointer-events:auto}
+.note-image-wrap.selected{outline:2px solid #2456d8;outline-offset:1px}
+.note-image-wrap.is-moving{z-index:20}
+.notes-editor:fullscreen{padding:5px!important;gap:3px!important}
+.notes-editor:fullscreen .note-editor-top{gap:4px!important}
+.notes-editor:fullscreen .note-title{font-size:16px!important;max-width:210px}
+.notes-editor:fullscreen .note-top-actions button{font-size:10px!important;padding:3px 6px!important;min-height:23px!important}
+.notes-editor:fullscreen .note-toolbar,.notes-editor:fullscreen .note-paper-controls{padding:2px 4px!important;margin:2px 0!important;gap:3px!important}
+.notes-editor:fullscreen .note-toolbar button,.notes-editor:fullscreen .note-paper-controls button{font-size:10px!important;padding:3px 6px!important;min-height:22px!important}
+.notes-editor:fullscreen .note-toolbar label,.notes-editor:fullscreen .note-paper-controls label{font-size:10px!important;padding:2px 4px!important}
+.notes-editor:fullscreen .paper-scroll{padding:0!important;border-radius:3px!important}
+.notes-editor:fullscreen .paper-sheet{width:100%!important;max-width:none!important}
+.notes-editor:fullscreen .note-content{padding:18px 24px!important}
+@media(max-width:700px){.note-top-actions{width:100%}.note-title{max-width:100%;width:100%}.notes-editor:fullscreen .note-top-actions{gap:3px}.notes-editor:fullscreen .note-top-actions button{font-size:9px!important;padding:3px 5px!important}}
+
+/* Notes Studio usability pass */
+#notesEditorPanel{--note-tool-scale:1;min-width:0}
+#notesEditorPanel .note-title{color:#14243b!important;background:#fff!important;border:1px solid #8796aa!important;border-radius:9px!important;padding:9px 12px!important;font-size:22px!important;font-weight:800!important;min-width:220px;box-shadow:inset 0 1px 2px #0b1a2a12}
+#notesEditorPanel .note-title::placeholder{color:#66758a!important;opacity:1}
+#notesEditorPanel .note-editor-top{background:#e6edf7;border:1px solid #9aa9bc;border-radius:12px;padding:9px 11px;margin-bottom:8px}
+#notesEditorPanel .note-toolbar,#notesEditorPanel .note-paper-controls{background:#e4ebf5!important;border:1px solid #8d9db2!important;border-radius:9px!important;padding:calc(7px * var(--note-tool-scale)) calc(9px * var(--note-tool-scale))!important;margin:4px 0!important;gap:calc(7px * var(--note-tool-scale))!important;min-height:0!important}
+#notesEditorPanel .note-toolbar button,#notesEditorPanel .note-paper-controls button{font-size:calc(13px * var(--note-tool-scale))!important;padding:calc(7px * var(--note-tool-scale)) calc(11px * var(--note-tool-scale))!important;min-height:calc(34px * var(--note-tool-scale))!important;border-radius:8px!important}
+#notesEditorPanel .note-toolbar label,#notesEditorPanel .note-paper-controls label{font-size:calc(13px * var(--note-tool-scale))!important;padding:calc(6px * var(--note-tool-scale)) calc(9px * var(--note-tool-scale))!important}
+#notesEditorPanel .note-toolbar input[type=color],#notesEditorPanel .note-paper-controls input[type=color]{width:calc(30px * var(--note-tool-scale))!important;height:calc(27px * var(--note-tool-scale))!important}
+#notesEditorPanel .note-paper-controls select{font-size:calc(13px * var(--note-tool-scale))!important;min-height:calc(34px * var(--note-tool-scale))!important}
+.note-toolbar-size{display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:2px 8px 7px;color:#26364d;font-size:12px;font-weight:700}
+.note-toolbar-size input{width:140px;accent-color:#2456d8}
+.note-toolbar-size button{padding:5px 10px!important;min-height:28px!important;margin:0!important}
+#notesEditorPanel.note-tools-hidden .note-toolbar,#notesEditorPanel.note-tools-hidden .note-paper-controls{display:none!important}
+#notesEditorPanel.note-tools-hidden .note-toolbar-size{padding:3px 8px}
+#noteContent{cursor:text;min-height:1500px!important;white-space:normal;overflow-wrap:anywhere}
+#noteContent:focus{outline:none}
+#noteContent:empty:before{color:#68778d!important}
+#notesEditorPanel .paper-sheet{color:#17243a}
+#notesEditorPanel .note-top-actions button{font-size:13px!important;padding:7px 10px!important;min-height:34px!important}
+.notes-editor:fullscreen #notesEditorPanel .note-title{font-size:19px!important}
+.notes-editor:fullscreen .note-toolbar-size{padding:1px 7px 3px}
+.notes-editor:fullscreen .note-toolbar-size input{width:110px}
+@media(max-width:700px){.note-toolbar-size{justify-content:flex-start;flex-wrap:wrap}.note-toolbar-size input{width:100px}#notesEditorPanel .note-title{width:100%;max-width:none}}
+
+
+#notesEditorPanel #noteRemoveHighlightBtn{border:1px solid #64748b!important;background:#334155!important;color:#fff!important;}
+#notesEditorPanel #noteRemoveHighlightBtn:hover{background:#1e40af!important;}
+</style>
+<style id="notes-final-fixes">
+/* Keep inserted images on their own movable layer, outside normal text flow. */
+#noteContent{position:relative!important;isolation:isolate;}
+#noteContent .note-image-wrap{position:absolute!important;display:block!important;left:var(--note-image-left,0px);top:var(--note-image-top,0px);margin:0!important;z-index:4;box-sizing:border-box;max-width:none!important;}
+#noteContent .note-image-wrap img{width:100%!important;height:100%!important;object-fit:contain!important;}
+#noteContent .note-image-wrap.selected{z-index:8!important;}
+/* Toolbar uses a compact, readable footprint and scrolls internally if needed. */
+#notesEditorPanel .note-toolbar,#notesEditorPanel .note-paper-controls{gap:6px!important;padding:6px 8px!important;margin:3px 0!important;max-height:8vh;min-height:34px;overflow-y:auto;align-content:center;}
+#notesEditorPanel .note-toolbar button,#notesEditorPanel .note-paper-controls button{font-size:calc(13px * var(--note-tool-scale, 1))!important;min-height:calc(34px * var(--note-tool-scale, 1))!important;padding:calc(6px * var(--note-tool-scale, 1)) calc(10px * var(--note-tool-scale, 1))!important;white-space:nowrap;}
+#notesEditorPanel .note-toolbar label,#notesEditorPanel .note-paper-controls label{font-size:calc(13px * var(--note-tool-scale, 1))!important;padding:calc(5px * var(--note-tool-scale, 1)) calc(8px * var(--note-tool-scale, 1))!important;min-height:calc(31px * var(--note-tool-scale, 1))!important;}
+#notesEditorPanel .note-toolbar-size{padding:2px 8px!important;min-height:25px;}
+.notes-editor:fullscreen .note-toolbar,.notes-editor:fullscreen .note-paper-controls{max-height:8vh!important;overflow-y:auto!important;}
+@media(max-width:700px){#notesEditorPanel .note-toolbar,#notesEditorPanel .note-paper-controls{max-height:13vh!important;}}
+</style>
+</head>
+
+<body>
+
+<header id="siteHeader" hidden>
+    <div class="logo" onclick="showHome()">StudyHub<span style="color:#17233b">.</span></div>
+    <div class="header-actions">
+        <nav id="mainNav"><a onclick="showHome()">Home</a><a onclick="showHome();setTimeout(()=>document.getElementById('subjectGrid')?.scrollIntoView({behavior:'smooth'}),50)">Subjects</a><a onclick="showFileStudio()">Upload & Study</a></nav>
+        <button class="secondary" onclick="showNotesStudio()">🗒️ Notes</button>
+        <button id="headerLocalDuel" class="secondary" onclick="showDuelSetup()">⚔️ Local 1V1</button>
+        <button id="headerOnlineDuel" onclick="showOnlineDuel()">🌐 Online 1V1</button>
+        <button onclick="showSettings()">⚙️ Settings</button>
+    </div>
+</header>
+
+<main id="app"></main>
+
+<footer id="siteFooter" hidden>
+    <p>© 2026 StudyHub. Learn something new every day.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script>
+// Each question contains:
+// Question, Option A, Option B, Option C, Option D, Correct answer index.
+
+function makeQuestions(rows) {
+    return rows.map(r => ({
+        q: r[0],
+        options: r.slice(1,5),
+        answer: r[5]
+    }));
+}
+
+const defaultSubjects = [
+{
+    name:"Mathematics",icon:"📐",
+    description:"Learn numbers, equations, and problem-solving.",
+    lesson:"Polynomials are algebraic expressions made up of variables, coefficients, and exponents. For example, 3x² + 5x + 2 is a polynomial. You can add and subtract polynomials by combining like terms.",
+    questions:makeQuestions([
+        ["What is the degree of 4x³ + 2x² + 5?","1","2","3","4",2],
+        ["What is 3x + 5x?","8x","15x","8x²","2x",0],
+        ["Which is a polynomial?","2/x","3x² + 2x + 1","√x","1/x²",1],
+        ["What is the coefficient of 7x?","7","x","1","0",0],
+        ["What is x² multiplied by x?","x²","x³","x⁴","2x",1],
+        ["What is 5 + 3?","2","8","15","53",1],
+        ["What is the constant in 4x + 9?","4","x","9","13",2],
+        ["What is 2x × 3?","5x","6x","6x²","2x",1],
+        ["What is the degree of 8x⁴?","2","3","4","8",2],
+        ["Which is a like term of 5x²?","3x","7x²","4x³","9",1]
+    ])
+},
+{
+    name:"Physics",icon:"⚡",
+    description:"Understand motion, energy, and electricity.",
+    lesson:"Physics is the study of matter, energy, motion, and forces. Speed measures how fast an object moves. Its formula is Speed = Distance ÷ Time. Force can change the motion of an object.",
+    questions:makeQuestions([
+        ["What is the formula for speed?","Distance × Time","Distance ÷ Time","Time ÷ Distance","Mass × Acceleration",1],
+        ["What is the SI unit of force?","Joule","Watt","Newton","Meter",2],
+        ["What is the SI unit of energy?","Joule","Newton","Ampere","Volt",0],
+        ["Which force pulls objects toward Earth?","Friction","Gravity","Magnetism","Tension",1],
+        ["What is the unit of electric current?","Volt","Ohm","Ampere","Watt",2],
+        ["What instrument measures temperature?","Thermometer","Barometer","Ammeter","Ruler",0],
+        ["What is the unit of power?","Joule","Watt","Newton","Meter",1],
+        ["What is acceleration?","Change in velocity over time","Distance only","Mass only","Force only",0],
+        ["What is the SI unit of mass?","Liter","Meter","Kilogram","Second",2],
+        ["Which law states that every action has an equal and opposite reaction?","First law","Second law","Third law","Law of gravity",2]
+    ])
+},
+{
+    name:"Biology",icon:"🧬",
+    description:"Explore living organisms and their systems.",
+    lesson:"Biology is the scientific study of living organisms. The cell is the basic structural and functional unit of life. Plant cells have a cell wall and chloroplasts, while animal cells do not.",
+    questions:makeQuestions([
+        ["What is the basic unit of life?","Atom","Organ","Cell","Tissue",2],
+        ["Which organelle produces energy for the cell?","Nucleus","Mitochondria","Cell wall","Ribosome",1],
+        ["Which structure is found in plant cells?","Chloroplast","Bone","Blood","Nerve",0],
+        ["What carries genetic information?","DNA","Water","Glucose","Protein only",0],
+        ["Which organ pumps blood?","Lungs","Brain","Heart","Kidney",2],
+        ["What process do plants use to make food?","Respiration","Photosynthesis","Digestion","Fermentation",1],
+        ["Which gas do plants absorb during photosynthesis?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2],
+        ["What is the largest organ of the human body?","Heart","Skin","Liver","Brain",1],
+        ["Which system helps the body breathe?","Digestive","Respiratory","Nervous","Skeletal",1],
+        ["What is the control center of a cell?","Nucleus","Cell membrane","Cytoplasm","Vacuole",0]
+    ])
+},
+{
+    name:"Chemistry",icon:"🧪",
+    description:"Study elements, compounds, and reactions.",
+    lesson:"Chemistry is the study of matter and how substances interact. An atom is the smallest unit of an element that retains its chemical properties. Atoms contain protons, neutrons, and electrons.",
+    questions:makeQuestions([
+        ["What is the smallest unit of an element?","Cell","Atom","Molecule","Compound",1],
+        ["What charge does an electron have?","Positive","Negative","Neutral","No charge",1],
+        ["What is the chemical symbol for oxygen?","Ox","O","Og","On",1],
+        ["What is the chemical formula of water?","CO₂","O₂","H₂O","NaCl",2],
+        ["What particle has a positive charge?","Electron","Proton","Neutron","Photon",1],
+        ["What is the pH of a neutral solution?","0","5","7","14",2],
+        ["What is the chemical symbol for gold?","Ag","Au","Gd","Go",1],
+        ["Which state of matter has a fixed volume but no fixed shape?","Solid","Liquid","Gas","Plasma",1],
+        ["What is table salt commonly called?","Sodium chloride","Carbon dioxide","Hydrogen","Calcium",0],
+        ["What is the center of an atom called?","Electron cloud","Nucleus","Shell","Bond",1]
+    ])
+},
+{
+    name:"Programming",icon:"💻",
+    description:"Learn coding and create your own programs.",
+    lesson:"Programming is the process of writing instructions that a computer can follow. C is a programming language used in many applications. The printf() function displays output, while scanf() accepts input.",
+    questions:makeQuestions([
+        ["Which language is used in this example?","HTML","C","CSS","SQL",1],
+        ["Which function displays output in C?","scanf()","main()","printf()","input()",2],
+        ["Which symbol ends a C statement?"," . ",",",":",";",3],
+        ["Which data type stores whole numbers?","int","float","char","double",0],
+        ["Which data type stores a single character?","int","char","float","void",1],
+        ["What does #include do?","Adds a library header","Prints text","Ends a program","Creates a loop",0],
+        ["Which operator means addition?","-","+","*","/",1],
+        ["Which loop checks a condition before running?","while","do-while only after running","switch","return",0],
+        ["What is the entry point of a C program?","printf()","scanf()","main()","include()",2],
+        ["Which function reads formatted input in C?","printf()","scanf()","return()","start()",1]
+    ])
+},
+{
+    name:"English",icon:"📚",
+    description:"Improve grammar, reading, and writing skills.",
+    lesson:"English helps us communicate ideas through speaking and writing. A noun names a person, place, thing, or idea. A verb expresses an action or state of being.",
+    questions:makeQuestions([
+        ["Which word is a noun?","Run","Beautiful","School","Quickly",2],
+        ["Which word is a verb?","Jump","Table","Blue","Happy",0],
+        ["What does a noun name?","An action","A person, place, thing, or idea","A description","A sound",1],
+        ["Which word is an adjective?","Quickly","Run","Beautiful","Jump",2],
+        ["What is the plural of child?","Childs","Children","Childes","Childrens",1],
+        ["Which sentence is correct?","She go to school.","She goes to school.","She going school.","She gone school.",1],
+        ["What punctuation ends a question?","Period","Comma","Question mark","Colon",2],
+        ["Which is a pronoun?","Maria","They","House","Running",1],
+        ["What is the opposite of difficult?","Hard","Easy","Heavy","Long",1],
+        ["Which word is an adverb?","Slowly","Blue","Chair","Student",0]
+    ])
+}
+];
+
+let subjects = [];
+let currentSubject = 0;
+let currentTab = "lesson";
+let quizQuestions = [];
+let quizSubmitted = false;
+let editingSubjectIndex = null;
+let duelState = null;
+let duelTimer = null;
+let duelDraft = null;
+let uploadedStudyText = "";
+let uploadedStudyName = "";
+let uploadedStudyFiles = [];
+let fileQuizQuestions = [];
+let fileQuizSource = "";
+let gameReturnAction = null;
+function setGameHeader(active){
+    const h=document.getElementById('siteHeader'); if(!h)return;
+    h.classList.toggle('game-mode',!!active);
+}
+function returnFromSettings(){
+    if(typeof gameReturnAction==='function'){const fn=gameReturnAction;gameReturnAction=null;fn();}
+    else showHome();
+}
+
+
+const DEFAULT_NAMES = defaultSubjects.map(s => s.name.toLowerCase());
+const RANKS = [
+    {name:"Warrior", points:0}, {name:"Elite", points:100},
+    {name:"Master", points:300}, {name:"Grandmaster", points:600},
+    {name:"Epic", points:1000}, {name:"Legend", points:1600},
+    {name:"Mythic", points:2400}, {name:"Mythical Honor", points:3500},
+    {name:"Mythical Glory", points:5000}, {name:"Mythical Immortal", points:7000}
+];
+let profile = {rp:0, xp:0, history:{}, subjectLevels:{}, quizzes:0, correct:0, wrong:0, username:"Student", avatar:"", darkMode:false};
+
+function loadProfile(){
+    try {
+        const saved = JSON.parse(localStorage.getItem("studyHubProfile"));
+        if(saved && typeof saved === "object") profile = {...profile, ...saved, history:saved.history || {}, subjectLevels:saved.subjectLevels || {}};
+        document.body.classList.toggle("dark", !!profile.darkMode);
+    } catch(e) { console.log("Profile data could not be loaded."); }
+}
+function saveProfile(){localStorage.setItem("studyHubProfile", JSON.stringify(profile));}
+function getRank(){let rank=RANKS[0]; for(const r of RANKS){if(profile.rp>=r.points) rank=r;} return rank;}
+function getNextRank(){const i=RANKS.findIndex(r=>r.name===getRank().name); return RANKS[i+1] || null;}
+function getLevel(){return Math.floor(profile.xp/100)+1;}
+function profileHTML(){
+    const rank=getRank(), next=getNextRank();
+    const progress=next ? Math.max(0,Math.min(100,((profile.rp-rank.points)/(next.points-rank.points))*100)) : 100;
+    const xpProgress=profile.xp%100;
+    const cosmetics=[];
+    if(getLevel()>=2) cosmetics.push("Level 2 Badge");
+    if(getLevel()>=5) cosmetics.push("Level 5 Profile Frame");
+    if(getLevel()>=10) cosmetics.push("Level 10 Title");
+    if(getLevel()>=15) cosmetics.push("Level 15 Avatar");
+    if(getLevel()>=20) cosmetics.push("Level 20 Profile Frame");
+    const rankRows=RANKS.map(r=>`<div class="rank-item ${r.name===rank.name?'current':''}"><span>${r.name}${r.name===rank.name?' ✓':''}</span><b>${r.points.toLocaleString()} RP</b></div>`).join('');
+    return `<section class="profile-panel">
+        <div class="profile-top"><div class="profile-identity"><img class="avatar" src="${profile.avatar || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2268%22 height=%2268%22 viewBox=%220 0 68 68%22%3E%3Crect width=%2268%22 height=%2268%22 rx=%2234%22 fill=%22%23dbeafe%22/%3E%3Ctext x=%2234%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2236%22%3E👤%3C/text%3E%3C/svg%3E'}" alt="Profile picture"><div><p class="muted">PLAYER PROFILE</p><h2>${escapeHTML(profile.username || 'Student')}</h2><div class="rank-name">🏆 ${rank.name}</div><p>${profile.rp.toLocaleString()} Rank Points (RP)</p></div></div>
+        <div><h3>Level ${getLevel()}</h3><p>${profile.xp} XP total</p><div class="progress-track" style="width:220px"><div class="progress-fill" style="width:${xpProgress}%"></div></div><small>${xpProgress}/100 XP to next level</small></div></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+        <p class="muted">${next ? `${(next.points-profile.rp).toLocaleString()} RP to ${next.name}` : "Highest rank reached: Mythical Immortal. You can keep earning RP."}</p>
+        <div class="profile-stats"><span>Quizzes: ${profile.quizzes}</span><span>Correct: ${profile.correct}</span><span>Wrong: ${profile.wrong}</span></div>
+        <details class="rank-details"><summary>View all ranks and RP requirements</summary><p class="muted">Your current rank is highlighted. ${next?`You need ${(next.points-profile.rp).toLocaleString()} more RP for ${next.name}.`:'You have reached the highest rank.'}</p><div class="rank-list">${rankRows}</div></details>
+        <div class="cosmetic-list"><b>Cosmetic rewards:</b> ${cosmetics.length ? cosmetics.join(" • ") : "Reach Level 2 to unlock your first cosmetic."}<br><small>Cosmetics are visual rewards only. They do not affect quiz scores.</small></div>
+    </section>`;
+}
+function applyQuizScoring(score,total,rpPerAnswer){
+    const wrong=Math.max(0,total-score);
+    const rpChange=score===0 ? -20 : score*rpPerAnswer-wrong*rpPerAnswer;
+    const xpChange=score*5;
+    profile.quizzes=(profile.quizzes||0)+1;
+    profile.correct=(profile.correct||0)+score;
+    profile.wrong=(profile.wrong||0)+wrong;
+    const oldRank=getRank().name;
+    const oldRP=Number(profile.rp)||0;
+    profile.rp=Math.max(0,oldRP+rpChange);
+    profile.xp=(Number(profile.xp)||0)+xpChange;
+    saveProfile();
+    return {wrong,actualRP:profile.rp-oldRP,earnedXP:xpChange,oldRank,newRank:getRank().name};
+}
+function awardRP(amount){profile.rp=Math.max(0,profile.rp+amount);saveProfile();}
+function awardXP(amount){profile.xp+=amount;saveProfile();}
+function questionKey(q){return JSON.stringify([q.q,q.options,q.answer]);}
+function saveData(){localStorage.setItem("studyHubData",JSON.stringify(subjects));}
+function loadData(){
+    const saved=localStorage.getItem("studyHubData");
+    if(saved){try{const parsed=JSON.parse(saved);if(Array.isArray(parsed)){subjects=parsed;subjects.forEach(s=>{if(!Array.isArray(s.questions))s.questions=[];if(!DEFAULT_NAMES.includes((s.name||"").toLowerCase()))s.custom=true;});return;}}catch(e){console.log("Saved data could not be loaded.");}}
+    subjects=defaultSubjects.map(s=>({...s,custom:false}));saveData();
+}
+function shuffle(array){const result=[...array];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+
+function showHome(){
+    setGameHeader(false); gameReturnAction=null; stopOnlinePolling();
+    const app=document.getElementById("app");
+    app.innerHTML=`<section class="hero"><h1>Learn with focus. Improve with every quiz.</h1><p>Study your subjects, build your skills, and challenge a friend. Your learning progress stays on this device.</p><input class="search" id="search" type="text" placeholder="Search your subjects..." oninput="searchSubjects()"></section>
+    <section class="container">${profileHTML()}
+    <div class="subject-actions"><button onclick="showSettings()">Edit Profile</button><button class="secondary" onclick="showDuelSetup()">⚔️ Local 1V1</button><button onclick="showOnlineDuel()">🌐 Online 1V1</button><button class="secondary" onclick="showNotesStudio()">🗒️ Notes Studio</button><button class="secondary" onclick="showFileStudio()">📄 Generate Quiz from File</button></div>
+    <h2 class="section-title">Your learning subjects</h2><div class="subject-grid" id="subjectGrid"></div>
+    <div class="upload-panel"><h2>Have a module or reviewer?</h2><p class="muted">Upload a PDF, Word document, or text file and turn its content into a practice quiz.</p><button onclick="showFileStudio()">Open Upload & Study →</button></div>
+    <div class="form-box"><h2>Customize Subjects</h2><p class="muted">Add your own subject or manage the custom subjects you created. Default subjects cannot be edited or removed.</p>
+    <form id="subjectForm"><input type="text" id="subjectName" placeholder="Subject name" required><input type="text" id="subjectIcon" placeholder="Subject icon or emoji, e.g. 🎨"><input type="text" id="subjectDescription" placeholder="Short subject description" required><textarea id="subjectLesson" placeholder="Write your lesson content here..." required></textarea><button type="submit">Add Subject</button></form><div id="subjectMessage"></div><div id="editSubjectBox"></div></div></section>`;
+    displaySubjects(subjects);
+    document.getElementById("subjectForm").onsubmit=function(event){event.preventDefault();
+        const name=document.getElementById("subjectName").value.trim();
+        if(subjects.some(s=>s.name.toLowerCase()===name.toLowerCase())){document.getElementById("subjectMessage").innerHTML='<p class="muted">A subject with that name already exists.</p>';return;}
+        subjects.push({name,icon:document.getElementById("subjectIcon").value.trim()||"📘",description:document.getElementById("subjectDescription").value.trim(),lesson:document.getElementById("subjectLesson").value.trim(),questions:[],custom:true});
+        saveData();document.getElementById("subjectMessage").innerHTML='<div class="result">Your subject was added successfully!</div>';document.getElementById("subjectForm").reset();displaySubjects(subjects);
+    };
+}
+
+function displaySubjects(list){
+    const grid=document.getElementById("subjectGrid");
+    grid.innerHTML=list.map(subject=>{const index=subjects.indexOf(subject);const custom=subject.custom===true || !DEFAULT_NAMES.includes(subject.name.toLowerCase());
+        return `<div class="subject-card"><div onclick="openSubject(${index})"><div class="subject-icon">${subject.icon}</div><h3>${escapeHTML(subject.name)}</h3><p>${escapeHTML(subject.description)}</p><button type="button">Open Subject</button></div>
+        ${custom?`<div class="subject-actions"><button class="secondary small" onclick="editSubject(${index})">Edit</button><button class="danger small" onclick="deleteSubject(${index})">Remove</button></div>`:""}</div>`;
+    }).join("");
+}
+function searchSubjects(){const value=document.getElementById("search").value.toLowerCase();displaySubjects(subjects.filter(s=>s.name.toLowerCase().includes(value)));}
+function editSubject(index){
+    const s=subjects[index];if(!s || (s.custom!==true && DEFAULT_NAMES.includes(s.name.toLowerCase())))return;
+    editingSubjectIndex=index;document.getElementById("editSubjectBox").innerHTML=`<div class="edit-box"><h3>Edit ${s.name}</h3><form id="editForm"><input id="editName" type="text" value="${escapeHTML(s.name)}" placeholder="Subject name" required><input id="editIcon" type="text" value="${escapeHTML(s.icon||"")}" placeholder="Icon"><input id="editDescription" type="text" value="${escapeHTML(s.description||"")}" placeholder="Description" required><textarea id="editLesson" required>${escapeHTML(s.lesson||"")}</textarea><button type="submit">Save Changes</button><button type="button" class="secondary" onclick="cancelEdit()">Cancel</button></form></div>`;
+    document.getElementById("editForm").onsubmit=function(e){e.preventDefault();const name=document.getElementById("editName").value.trim();if(subjects.some((x,i)=>i!==index&&x.name.toLowerCase()===name.toLowerCase())){alert("A subject with that name already exists.");return;}s.name=name;s.icon=document.getElementById("editIcon").value.trim()||"📘";s.description=document.getElementById("editDescription").value.trim();s.lesson=document.getElementById("editLesson").value.trim();saveData();cancelEdit();displaySubjects(subjects);};
+}
+function cancelEdit(){editingSubjectIndex=null;const box=document.getElementById("editSubjectBox");if(box)box.innerHTML="";}
+function deleteSubject(index){const s=subjects[index];if(!s || (s.custom!==true && DEFAULT_NAMES.includes(s.name.toLowerCase())))return;if(!confirm(`Remove "${s.name}" and its questions? This cannot be undone.`))return;subjects.splice(index,1);saveData();displaySubjects(subjects);cancelEdit();}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openSubject(index){currentSubject=index;currentTab="lesson";quizQuestions=[];renderSubject();}
+function renderSubject(){setGameHeader(false);const subject=subjects[currentSubject];if(!subject){showHome();return;}document.getElementById("app").innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showHome()">← Back to Subjects</span><h1>${escapeHTML(subject.icon)} ${escapeHTML(subject.name)}</h1><p>${escapeHTML(subject.description)}</p><div class="tabs"><button class="${currentTab==="lesson"?"active":""}" onclick="changeTab('lesson')">📖 Lesson</button><button class="${currentTab==="quiz"?"active":""}" onclick="changeTab('quiz')">📝 Take Quiz</button><button class="${currentTab==="add"?"active":""}" onclick="changeTab('add')">➕ Add Question</button></div><div id="content"></div></div></section>`;if(currentTab==="lesson")renderLesson();if(currentTab==="quiz")renderQuiz();if(currentTab==="add")renderAddQuestion();}
+function changeTab(tab){currentTab=tab;renderSubject();}
+function renderLesson(){const s=subjects[currentSubject];document.getElementById("content").innerHTML=`<div class="lesson"><h2>Lesson: ${escapeHTML(s.name)}</h2><p>${escapeHTML(s.lesson)}</p><button onclick="changeTab('quiz')">Start Quiz →</button></div>`;}
+// Create a multiple-choice question with randomized answer positions.
+function generatedMCQ(q, correct, distractors){
+    const answerText=String(correct);
+    const choices=[...new Set([answerText,...distractors.map(String)])].slice(0,4);
+    const match=answerText.match(/^(-?\d+(?:\.\d+)?)(.*)$/);
+    let offset=1;
+    while(choices.length<4){
+        const candidate=match ? `${Number(match[1])+offset}${match[2]}` : `${answerText} (alternative ${offset})`;
+        if(!choices.includes(candidate)) choices.push(candidate);
+        offset++;
+    }
+    const mixed=shuffle(choices);
+    return {q, options:mixed, answer:mixed.indexOf(answerText)};
+}
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function uniqueDistractors(answer, step=1){
+    return [answer+step, answer-step, answer+step*2].filter(x=>x!==answer);
+}
+
+// Procedural question generators. Numbers and problem structures change with every level.
+function generateLevelQuestion(subject, level){
+    const name=subject.name.toLowerCase();
+    const scale=Math.max(1,level);
+    if(name==='mathematics'){
+        const type=randInt(0,4), n=5+scale*8;
+        if(type===0){const a=randInt(2,n),b=randInt(2,n*2),ans=a+b;return generatedMCQ(`Level ${level}: Calculate ${a} + ${b}.`,ans,uniqueDistractors(ans,randInt(2,5)));}
+        if(type===1){const a=randInt(n,n*3),b=randInt(2,n),ans=a-b;return generatedMCQ(`Level ${level}: Calculate ${a} − ${b}.`,ans,uniqueDistractors(ans,randInt(2,5)));}
+        if(type===2){const a=randInt(2,Math.min(30,n)),b=randInt(2,Math.min(20,n)),ans=a*b;return generatedMCQ(`Level ${level}: What is ${a} × ${b}?`,ans,uniqueDistractors(ans,randInt(3,9)));}
+        if(type===3){const a=randInt(2,scale+8),x=randInt(2,scale+10),b=randInt(1,scale*5+10),c=a*x+b;return generatedMCQ(`Level ${level}: Solve for x: ${a}x + ${b} = ${c}.`,x,[x+1,x-1,x+2]);}
+        const a=randInt(1,scale+5),b=randInt(1,scale+8),x=randInt(1,scale+5),ans=a*x*x+b*x;return generatedMCQ(`Level ${level}: Evaluate ${a}x² + ${b}x when x = ${x}.`,ans,uniqueDistractors(ans,randInt(2,7)));
+    }
+    if(name==='physics'){
+        const type=randInt(0,4), n=scale*5+10;
+        if(type===0){const t=randInt(2,scale+6),v=randInt(3,n),d=v*t;return generatedMCQ(`Level ${level}: A vehicle travels ${d} m in ${t} s. What is its average speed?`,`${v} m/s`,[`${v+t} m/s`,`${d+t} m/s`,`${d/t+t} m/s`]);}
+        if(type===1){const m=randInt(2,n),a=randInt(2,scale+8),f=m*a;return generatedMCQ(`Level ${level}: What force accelerates a ${m} kg object at ${a} m/s²?`,`${f} N`,[`${m+a} N`,`${f+m} N`,`${Math.max(1,f-a)} N`]);}
+        if(type===2){const f=randInt(3,n),d=randInt(2,scale+8),w=f*d;return generatedMCQ(`Level ${level}: A force of ${f} N moves an object ${d} m. How much work is done?`,`${w} J`,[`${f+d} J`,`${w+f} J`,`${Math.max(1,w-d)} J`]);}
+        if(type===3){const r=randInt(2,scale+8),i=randInt(2,n),v=r*i;return generatedMCQ(`Level ${level}: A ${r} Ω resistor carries ${i} A. Find the voltage.`,`${v} V`,[`${r+i} V`,`${v+r} V`,`${Math.max(1,v-i)} V`]);}
+        const m=randInt(2,n),v=randInt(2,scale+8),p=m*v;return generatedMCQ(`Level ${level}: A ${m} kg object moves at ${v} m/s. What is its momentum?`,`${p} kg·m/s`,[`${m+v} kg·m/s`,`${p+m} kg·m/s`,`${Math.max(1,p-v)} kg·m/s`]);
+    }
+    if(name==='chemistry'){
+        const type=randInt(0,5),z=randInt(3,20+scale*3),neutrons=randInt(2,20+scale*3);
+        if(type===0)return generatedMCQ(`Level ${level}: A neutral atom has atomic number ${z}. How many electrons does it have?`,z,[z+1,z-1,z+2]);
+        if(type===1){const mass=z+neutrons;return generatedMCQ(`Level ${level}: An atom has ${z} protons and ${neutrons} neutrons. What is its mass number?`,mass,[mass+1,mass-1,z+neutrons+2]);}
+        if(type===2){const moles=randInt(1,scale+5),liters=randInt(1,scale+5),molarity=(moles/liters).toFixed(2);return generatedMCQ(`Level ${level}: ${moles} mol of solute is dissolved to make ${liters} L of solution. What is the molarity?`,`${molarity} M`,[`${(moles*liters).toFixed(2)} M`,`${(moles+liters).toFixed(2)} M`,`${(liters/moles).toFixed(2)} M`]);}
+        if(type===3){const protons=randInt(3,20+scale*2),charge=randInt(1,Math.min(3,protons-1)),electrons=protons-charge;return generatedMCQ(`Level ${level}: An ion has ${protons} protons and a +${charge} charge. How many electrons does it have?`,electrons,[protons,protons+charge,electrons+charge]);}
+        if(type===4){const ph=randInt(1,6);return generatedMCQ(`Level ${level}: A solution has a pH of ${ph}. Is it acidic, neutral, or basic?`,'Acidic',['Neutral','Basic','Cannot be classified']);}
+        const grams=randInt(2,scale*5+12),molarMass=randInt(2,scale*3+8),moles=(grams/molarMass).toFixed(2);return generatedMCQ(`Level ${level}: A sample has ${grams} g mass and a molar mass of ${molarMass} g/mol. How many moles are present?`,`${moles} mol`,[`${(grams*molarMass).toFixed(2)} mol`,`${(grams+molarMass).toFixed(2)} mol`,`${(molarMass/grams).toFixed(2)} mol`]);
+    }
+    if(name==='biology'){
+        const type=randInt(0,5);
+        if(type===0){const start=randInt(2,scale+5),div=randInt(1,Math.min(5,scale+2)),ans=start*Math.pow(2,div);return generatedMCQ(`Level ${level}: A cell population starts with ${start} cells. If every cell divides ${div} times, how many cells will there be?`,ans,[ans+start,ans/2,ans+div]);}
+        if(type===1){const total=randInt(2,20+scale*2)*10,percent=randInt(1,9)*10,ans=total*percent/100;return generatedMCQ(`Level ${level}: ${percent}% of a population of ${total} organisms show a trait. How many organisms is that?`,ans,[ans+1,Math.max(0,ans-1),ans+percent]);}
+        if(type===2){const parents=randInt(2,scale+6),offspring=randInt(2,scale+8),ans=parents*offspring;return generatedMCQ(`Level ${level}: Each of ${parents} parent organisms produces ${offspring} offspring. How many offspring are produced in total?`,ans,[ans+parents,ans-offspring,parents+offspring]);}
+        if(type===3){const chromosomes=randInt(4,scale*2+20),daughter=chromosomes;return generatedMCQ(`Level ${level}: A body cell with ${chromosomes} chromosomes completes mitosis. How many chromosomes should each daughter cell normally receive?`,daughter,[chromosomes*2,chromosomes/2,chromosomes+2]);}
+        if(type===4){const x=randInt(2,scale+5),y=randInt(2,scale+5),total=x*y;return generatedMCQ(`Level ${level}: A microscope view shows ${x} rows with ${y} cells in each row. How many cells are visible?`,total,[total+x,total-y,x+y]);}
+        const generation=randInt(2,scale+4),base=randInt(2,4),total=Math.pow(base,generation);return generatedMCQ(`Level ${level}: A population triples each generation. Starting with 1 organism, how many are present after ${generation} generations?`,Math.pow(3,generation),[Math.pow(2,generation),Math.pow(3,generation-1),Math.pow(3,generation)+3]);
+    }
+    if(name==='programming'){
+        const type=randInt(0,5),a=randInt(2,scale*4+8),b=randInt(2,scale*3+6),c=randInt(1,scale+4);
+        if(type===0){const ans=a+b*c;return generatedMCQ(`Level ${level}: In C, what value does int result = ${a} + ${b} * ${c}; store in result?`,ans,[(a+b)*c,a*b+c,ans+c]);}
+        if(type===1){const ans=a*b-c;return generatedMCQ(`Level ${level}: What is the value of int result = ${a} * ${b} - ${c};?`,ans,[a*(b-c),a+b-c,ans+c]);}
+        if(type===2){const limit=randInt(3,scale+8),start=randInt(0,2),step=randInt(1,3),ans=Math.ceil((limit-start)/step);return generatedMCQ(`Level ${level}: How many times does this loop run? for (int i = ${start}; i < ${limit}; i += ${step})`,ans,[ans+1,Math.max(0,ans-1),ans*2]);}
+        if(type===3){const arr=Array.from({length:5},()=>randInt(1,scale*3+10)),idx=randInt(0,4);return generatedMCQ(`Level ${level}: Given int values[5] = {${arr.join(', ')}};, what is values[${idx}]?`,arr[idx],[arr[(idx+1)%5],arr[(idx+2)%5],arr[(idx+3)%5]]);}
+        if(type===4){const x=randInt(2,scale*3+8),y=randInt(2,scale*3+8);return generatedMCQ(`Level ${level}: What does the expression (${x} > ${y}) evaluate to in C?`,x>y?'1 (true)':'0 (false)',['0 (false)','1 (true)','-1']);}
+        const values=[randInt(1,9),randInt(1,9),randInt(1,9)],ans=values.reduce((a,b)=>a+b,0);return generatedMCQ(`Level ${level}: What is printed by int n[3] = {${values.join(', ')}}; printf("%d", n[0] + n[1] + n[2]);`,ans,[ans+1,ans-1,values[0]*values[1]*values[2]]);
+    }
+    if(name==='english'){
+        const tier=Math.min(4,Math.floor((level-1)/3));
+        const types=tier===0?4:tier===1?6:tier===2?8:10;
+        const type=randInt(0,types-1);
+        const pick=a=>a[randInt(0,a.length-1)];
+        if(type===0){const pairs=[['The student','studies','study'],['My friends','play','plays'],['The teacher','explains','explain'],['Those engineers','design','designs'],['A computer','processes','process'],['The players','train','trains'],['Each member','has','have'],['Neither answer','is','are']];const x=pick(pairs);return generatedMCQ(`Level ${level}: Choose the verb that agrees with the subject: "${x[0]} ___ every day."`,x[1],[x[2],'were','being']);}
+        if(type===1){const rows=[['She ___ already finished her assignment.','has','have','had been','having'],['They ___ waiting since morning.','have been','has been','is','was'],['By next week, we ___ the project.','will have completed','complete','completed','has completed'],['I ___ the lesson before the quiz started.','had reviewed','have review','am reviewing','reviews']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the correct verb phrase. ${x[0]}`,x[1],x.slice(2));}
+        if(type===2){const rows=[['The machine operates ___.','smoothly','smooth','smoothness','smoother'],['She gave a ___ explanation.','clear','clearly','clarity','clearing'],['The students worked ___.','carefully','careful','care','caring'],['That was an ___ decision.','important','importantly','importance','import']];const x=pick(rows);return generatedMCQ(`Level ${level}: Select the correct word form. ${x[0]}`,x[1],x.slice(2));}
+        if(type===3){const rows=[['Although it was raining, ___.','the match continued','but the match continued','the match continuing','because the match'],['The device failed ___ it overheated.','because','although','unless','despite'],['You may leave ___ you finish the task.','after','despite','whereas','unless of']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the best conjunction or clause completion. ${x[0]}`,x[1],x.slice(2));}
+        if(type===4){const rows=[['Which sentence uses the apostrophe correctly?','The students’ projects were displayed.','The students project’s were displayed.','The student’s projects were displayed by thems.','The students projects’ were displayed.'],['Which sentence has correct comma use?','After the class, we reviewed the notes.','After, the class we reviewed the notes.','After the class we, reviewed the notes.','After the, class we reviewed the notes.'],['Which sentence is punctuated correctly?','“Please submit your work,” the teacher said.','“Please submit your work” the teacher, said.','Please, submit your work” the teacher said.','“Please submit your work, the teacher said.”']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the correctly punctuated sentence.`,x[1],x.filter((v,i)=>i>0&&i!==1));}
+        if(type===5){const rows=[['concise','brief','lengthy','unclear','ordinary'],['reluctant','hesitant','eager','certain','careless'],['accurate','correct','false','rough','uncertain'],['abundant','plentiful','scarce','empty','limited']];const x=pick(rows);return generatedMCQ(`Level ${level}: Which word is closest in meaning to "${x[0]}"?`,x[1],x.slice(2));}
+        if(type===6){const rows=[['scarce','rare','common','plentiful','usual'],['expand','enlarge','reduce','hide','divide'],['ancient','modern','old','historic','early'],['optimistic','hopeful','doubtful','positive','confident']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the antonym of "${x[0]}".`,x[1],x.slice(2));}
+        if(type===7){const rows=[['The report was written by Ana.','Ana wrote the report.','Ana was writing by the report.','The report wrote Ana.','Ana has written by report.'],['The team completed the project.','The project was completed by the team.','The project completed the team.','The team was completed by the project.','The project is completing team.']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the correct active or passive voice transformation.`,x[1],x.filter((v,i)=>i>0&&i!==1));}
+        if(type===8){const rows=[['The book, ___ I borrowed, is useful.','which','who','where','whose'],['The student ___ won the award is my friend.','who','which','where','when'],['This is the laboratory ___ we conducted the test.','where','who','whose','which']];const x=pick(rows);return generatedMCQ(`Level ${level}: Select the correct relative pronoun or adverb. ${x[0]}`,x[1],x.slice(2));}
+        const rows=[['Neither the instructor nor the students ___ absent.','were','was','is','has'],['Each of the answers ___ checked carefully.','was','were','are','have'],['The news ___ surprising.','is','are','were','have']];const x=pick(rows);return generatedMCQ(`Level ${level}: Choose the correct verb for this sentence. ${x[0]}`,x[1],x.slice(2));
+    }
+    return null;
+}
+
+function renderQuiz(){
+    setGameHeader(true);
+    const subject=subjects[currentSubject],content=document.getElementById("content");
+    const level=profile.subjectLevels[subject.name]||1;
+    if(!quizQuestions.length||quizSubmitted){
+        const historyKey=subject.name+"::generated";
+        const used=new Set(profile.history[historyKey]||[]);
+        const generated=[];
+        // Generate a fresh set and reject any question already seen by this browser.
+        for(let i=0;i<10;i++){
+            let q=null,attempts=0;
+            while(attempts<100){q=generateLevelQuestion(subject,level);attempts++;if(!q)break;const key=questionKey(q);if(!used.has(key)&&!generated.some(old=>questionKey(old)===key)){used.add(key);break;}q=null;}
+            if(q)generated.push(q);
+        }
+        // Subjects without a procedural generator use their saved question bank.
+        if(generated.length<10){
+            const bank=subject.questions||[];
+            const bankHistory=profile.history[subject.name]||[];
+            let available=shuffle(bank.filter(q=>!bankHistory.includes(questionKey(q))));
+            if(available.length<10-generated.length){available=shuffle(bank);}
+            generated.push(...available.slice(0,10-generated.length));
+        }
+        quizQuestions=generated;
+        quizSubmitted=false;
+    }
+    if(!quizQuestions.length){content.innerHTML=`<h2>${escapeHTML(subject.name)} Quiz</h2><p>This subject needs questions before you can start.</p><button onclick="changeTab('add')">Add Questions</button>`;return;}
+    content.innerHTML=`<div class="quiz-topline"><span>${escapeHTML(subject.name)} · Level ${level}</span><span>10 questions</span></div><div class="quiz-progress"><div id="quizProgressFill"></div></div><form id="quizForm">${quizQuestions.map((q,i)=>`<div class="question"><div class="quiz-question-meta">QUESTION ${i+1} OF ${quizQuestions.length}</div><h3>${i+1}. ${escapeHTML(q.q)}</h3>${q.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required onchange="updateQuizProgress()"> ${String.fromCharCode(65+j)}. ${escapeHTML(o)}</label>`).join("")}</div>`).join("")}<button type="submit">Submit Answers</button></form><div id="quizResult"></div>`;
+    document.getElementById("quizForm").onsubmit=function(event){
+        event.preventDefault();let score=0,wrong=0,feedback="";
+        quizQuestions.forEach((q,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`);const answer=Number(selected.value);if(answer===q.answer){score++;feedback+=`<div class="question"><h3>${i+1}. ${escapeHTML(q.q)}</h3><p class="correct">✓ Correct!</p><p>Answer key: ${String.fromCharCode(65+q.answer)}. ${escapeHTML(q.options[q.answer])}</p></div>`;}else{wrong++;feedback+=`<div class="wrong"><h3>${i+1}. ${escapeHTML(q.q)}</h3><p>Your answer: ${escapeHTML(q.options[answer])}</p><p class="correct">Correct answer: ${String.fromCharCode(65+q.answer)}. ${escapeHTML(q.options[q.answer])}</p></div>`;}});
+        const total=quizQuestions.length,percentage=Math.round(score/total*100),scoring=applyQuizScoring(score,total,15),{actualRP,earnedXP,oldRank,newRank}=scoring;
+        const historyKey=subject.name+"::generated";profile.history[historyKey]=[...(profile.history[historyKey]||[]),...quizQuestions.map(questionKey)];
+        profile.history[subject.name]=[...(profile.history[subject.name]||[]),...quizQuestions.map(questionKey)];
+        profile.subjectLevels[subject.name]=level+1;saveProfile();quizSubmitted=true;
+        document.getElementById("quizResult").innerHTML=`<div class="result"><h2>Level ${level} Complete!</h2>Score: ${score} / ${total}<br>Percentage: ${percentage}%<br>Rank Points: ${actualRP>=0?"+":""}${actualRP} RP<br>Experience: +${earnedXP} XP<br>Current Rank: ${newRank}<br>Next: Level ${level+1}<br>${oldRank!==newRank?`Rank changed from ${oldRank} to ${newRank}!<br>`:""}${percentage>=75?"Great job! Keep learning!":"Keep practicing. Review the answer keys below."}</div><h2 style="margin-top:25px">Answer Review</h2>${feedback}<button onclick="startNewQuiz()">Start Level ${level+1}</button><button class="secondary" onclick="showHome()">View Profile</button>`;
+        document.querySelectorAll("#quizForm input").forEach(input=>input.disabled=true);
+    };
+}
+function startNewQuiz(){quizQuestions=[];quizSubmitted=false;renderQuiz();}
+function renderAddQuestion(){document.getElementById("content").innerHTML=`<h2>Add Your Own Question</h2><p class="muted">Create a multiple-choice question for this subject.</p><form id="addForm"><input type="text" id="newQuestion" placeholder="Enter your question" required><input type="text" id="option1" placeholder="Option A" required><input type="text" id="option2" placeholder="Option B" required><input type="text" id="option3" placeholder="Option C" required><input type="text" id="option4" placeholder="Option D" required><p>Choose the correct answer:</p><select id="correctAnswer"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select><button type="submit">Save Question</button></form><div id="saveMessage"></div>`;
+    document.getElementById("addForm").onsubmit=function(event){event.preventDefault();const subject=subjects[currentSubject];subject.questions.push({q:document.getElementById("newQuestion").value.trim(),options:[1,2,3,4].map(i=>document.getElementById("option"+i).value.trim()),answer:Number(document.getElementById("correctAnswer").value)});saveData();document.getElementById("saveMessage").innerHTML=`<div class="result">Question added successfully!<br>Total questions: ${subject.questions.length}</div>`;document.getElementById("addForm").reset();};
+}
+
+
+// ---------------- Notes Studio ----------------
+let activeNoteId=null;
+let notesCache=[];
+function notesLoad(){try{notesCache=JSON.parse(localStorage.getItem('studyHubNotes')||'[]');if(!Array.isArray(notesCache))notesCache=[];}catch(e){notesCache=[];}return notesCache;}
+function notesSaveAll(){try{localStorage.setItem('studyHubNotes',JSON.stringify(notesCache));}catch(e){alert('Your notes storage is full. Remove large images or export your notes.');}}
+function showNotesStudio(){setGameHeader(false);stopOnlinePolling();notesLoad();if(!notesCache.length){const n={id:'n'+Date.now(),title:'My First Note',folder:'General',tags:'',content:'',updated:Date.now()};notesCache.push(n);activeNoteId=n.id;notesSaveAll();}else if(!notesCache.some(n=>n.id===activeNoteId))activeNoteId=notesCache[0].id;renderNotesStudio();}
+function renderNotesStudio(){
+ const app=document.getElementById('app'),active=notesCache.find(n=>n.id===activeNoteId)||notesCache[0];
+ const paperStyle=active.paperStyle||'ruled',paperColor=active.paperColor||'#ffffff';
+ app.innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showHome()">← Back to StudyHub</span><h1>🗒️ Notes Studio</h1><p class="muted">A paper-style workspace for writing and solving math problems. Your work saves on this device.</p>
+ <div class="notes-layout"><aside class="notes-sidebar"><button onclick="createNote()" style="width:100%">＋ New Note</button><input id="noteSearch" type="text" placeholder="Search notes..." oninput="filterNotes()"><label>Folder</label><input id="noteFolderFilter" type="text" placeholder="Filter folder" oninput="filterNotes()"><div id="notesList" class="notes-list"></div><div class="lab-hint">Notes save automatically. Use Save Note before starting another project.</div></aside>
+ <section class="notes-editor" id="notesEditorPanel"><div class="note-editor-top"><input id="noteTitle" class="note-title" type="text" maxlength="120" value="${escapeHTML(active.title||'Untitled Note')}" placeholder="Note title" oninput="saveActiveNote()"><div class="note-top-actions"><button onclick="saveActiveNote(true)">💾 Save Note</button><button class="secondary" onclick="createNote()">＋ New Project</button><button class="secondary" onclick="toggleNotesFullscreen()">⛶ Full Screen</button><button class="secondary note-fullscreen-exit" style="display:none" onclick="toggleNotesFullscreen()">✕ Exit Full Screen</button><button class="secondary" onclick="exportActiveNote()">Export</button><button class="secondary" onclick="exportAllNotes()">Backup</button><button class="danger" onclick="deleteActiveNote()">Delete note</button><span id="noteSaveStatus" class="muted">✓ Saved on this device</span></div></div><div id="noteMetaFields" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="noteFolder" type="text" value="${escapeHTML(active.folder||'General')}" placeholder="Folder" oninput="saveActiveNote()"><input id="noteTags" type="text" value="${escapeHTML(active.tags||'')}" placeholder="Tags, separated by commas" oninput="saveActiveNote()"></div>
+ <div class="note-toolbar" id="noteFormatToolbar"><button type="button" id="noteBoldBtn" class="secondary format-toggle" onpointerdown="event.preventDefault();noteRememberSelection()" onclick="noteFormat('bold')"><b>B</b></button><button type="button" id="noteItalicBtn" class="secondary format-toggle" onpointerdown="event.preventDefault();noteRememberSelection()" onclick="noteFormat('italic')"><i>I</i></button><button type="button" id="noteUnderlineBtn" class="secondary format-toggle" onpointerdown="event.preventDefault();noteRememberSelection()" onclick="noteFormat('underline')"><u>U</u></button><button class="secondary" onmousedown="event.preventDefault();noteFormat('insertUnorderedList')">• List</button><button type="button" class="secondary" onpointerdown="noteRememberSelection()" onclick="noteFormat('formatBlock','h2')">Heading</button><label class="secondary font-size-control">Font size <select id="noteFontSize" onchange="noteApplyFontSize(this.value)" onpointerdown="noteRememberSelection()"><option value="3">12</option><option value="4" selected>16</option><option value="5">20</option><option value="6">24</option><option value="7">32</option></select></label><label class="secondary" style="display:inline-flex;align-items:center;padding:8px 10px;border-radius:9px;cursor:pointer">Text <input id="noteTextColor" type="color" value="#17233b" title="Text color" style="margin-left:6px"></label><button type="button" class="secondary" onpointerdown="event.preventDefault();noteRememberSelection()" onclick="noteApplyColor('foreColor','noteTextColor')">Apply text color</button><label class="secondary" style="display:inline-flex;align-items:center;padding:8px 10px;border-radius:9px;cursor:pointer">Highlight <input id="noteHighlight" type="color" value="#fff176" title="Highlight color" style="margin-left:6px" onpointerdown="noteRememberSelection()"></label><button type="button" id="noteHighlightBtn" class="secondary" onpointerdown="event.preventDefault();noteRememberSelection()" onclick="noteApplyColor('hiliteColor','noteHighlight')">Highlight</button><button type="button" id="noteRemoveHighlightBtn" class="secondary" onpointerdown="event.preventDefault();noteRememberSelection()" onclick="noteRemoveHighlight()" title="Remove highlight from selected text">Remove highlight</button><button class="secondary" onclick="insertNoteImage()">🖼️ Image</button><button class="secondary" onclick="cropSelectedNoteImage()">✂️ Crop image</button><button class="secondary" onclick="deleteSelectedNoteImage()">🗑 Delete image</button><button class="secondary" onclick="resizeSelectedNoteImage(0.8)">Image −</button><button class="secondary" onclick="resizeSelectedNoteImage(1.25)">Image +</button><button class="secondary" onclick="noteFormat('removeFormat')">Clear format</button><button type="button" class="secondary note-subtoolbar-toggle" id="notePaperToggle" onclick="noteToggleSubtoolbar('notePaperToolbar',this)">⚙ Paper</button><button type="button" class="secondary note-subtoolbar-toggle" id="noteHandToggle" onclick="noteToggleSubtoolbar('noteDrawingToolbar',this)">✍ Handwriting</button></div>
+ <div class="note-paper-controls" id="notePaperToolbar"><label>Paper style <select id="notePaperStyle" onchange="changeNotePaperStyle(this.value)"><option value="ruled" ${paperStyle==='ruled'?'selected':''}>Lined paper</option><option value="grid" ${paperStyle==='grid'?'selected':''}>Box grid</option><option value="graph" ${paperStyle==='graph'?'selected':''}>Graph paper</option><option value="dotted" ${paperStyle==='dotted'?'selected':''}>Dotted paper</option><option value="plain" ${paperStyle==='plain'?'selected':''}>Plain paper</option></select></label><label>Paper color <input id="notePaperColor" type="color" value="${paperColor}" onchange="changeNotePaperColor(this.value)"></label><span class="muted">Select an image, drag it to move, use the blue corner handle to resize.</span></div>
+ <div class="note-toolbar" id="noteDrawingToolbar"><button id="noteDrawToggle" onclick="toggleNoteDraw()">✍️ Start writing by hand</button><label class="secondary" style="display:inline-flex;align-items:center;padding:8px 10px;border-radius:9px">Pen color <input id="notePenColor" type="color" value="#17233b" style="margin-left:6px"></label><label class="secondary" style="display:inline-flex;align-items:center;padding:8px 10px;border-radius:9px">Pen size <input id="notePenSize" type="range" min="1" max="16" value="3" style="width:90px;margin-left:6px"></label><button class="secondary" onclick="setNoteEraser(false)">Pen</button><button class="secondary" onclick="setNoteEraser(true)">Eraser</button><button class="secondary" onclick="undoNoteStroke()">Undo stroke</button><button class="secondary" onclick="clearNoteDrawing()">Clear drawing</button><span id="noteDrawStatus" class="muted">Scroll down to continue your paper.</span></div>
+ <div class="note-toolbar-size"><label for="noteToolbarScale">Toolbar size</label><input id="noteToolbarScale" type="range" min="20" max="125" value="100" oninput="setNoteToolbarScale(this.value)"><span id="noteToolbarScaleValue">100%</span><button class="secondary" id="noteAllToolsToggle" onclick="toggleNoteToolbar()">☰ Hide tools</button></div>
+ <div class="paper-scroll" id="paperScroll"><div class="paper-sheet paper-${paperStyle}" id="paperSheet" style="background-color:${paperColor}"><div id="noteContent" class="note-content" contenteditable="true" spellcheck="true" oninput="saveActiveNote()" onclick="notePlaceCaret(event)" onmouseup="noteRememberSelection()" onkeyup="noteRememberSelection()" ondragover="event.preventDefault();this.classList.add('drag-ready')" ondragleave="this.classList.remove('drag-ready')" ondrop="dropNoteImage(event)">${active.content||''}</div><canvas id="noteDrawCanvas" aria-label="Handwriting canvas"></canvas></div></div>
+ </section></div></div></section>`;
+ renderNotesList();initNoteCanvas(active);initNoteImageControls();
+}
+let noteSavedRange=null,noteCanvasCtx=null,noteDrawing=false,noteEraser=false,noteStrokes=[],noteCurrentStroke=null,noteCanvasResizeObserver=null;
+function notePlaceCaret(e){
+ const ed=document.getElementById('noteContent');if(!ed||noteDrawing)return;
+ if(e.target.closest('.note-image-wrap'))return;
+ const x=e.clientX,y=e.clientY;
+ let range=null;
+ if(document.caretPositionFromPoint){const pos=document.caretPositionFromPoint(x,y);if(pos){range=document.createRange();range.setStart(pos.offsetNode,pos.offset);range.collapse(true);}}
+ else if(document.caretRangeFromPoint){range=document.caretRangeFromPoint(x,y);}
+ if(range&&ed.contains(range.startContainer)){const sel=getSelection();sel.removeAllRanges();sel.addRange(range);noteSavedRange=range.cloneRange();return;}
+ // Empty paper: create a writing line at the clicked vertical and horizontal position.
+ const rect=ed.getBoundingClientRect();
+ const top=Math.max(0,y-rect.top+ed.scrollTop-ed.scrollTop);
+ const left=Math.max(0,x-rect.left-parseFloat(getComputedStyle(ed).paddingLeft||0));
+ const line=document.createElement('div');line.style.minHeight='32px';line.style.marginTop=Math.max(0,Math.floor(top/32)*32)+'px';line.style.paddingLeft=Math.max(0,Math.round(left))+'px';line.appendChild(document.createElement('br'));
+ ed.appendChild(line);const r=document.createRange();r.setStart(line,0);r.collapse(true);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);noteSavedRange=r.cloneRange();
+}
+function noteRememberSelection(){
+ const ed=document.getElementById('noteContent'),sel=window.getSelection();
+ if(ed&&sel&&sel.rangeCount&&ed.contains(sel.anchorNode)&&ed.contains(sel.focusNode)){
+   const r=sel.getRangeAt(0);
+   if(!r.collapsed)noteSavedRange=r.cloneRange();
+   else if(document.activeElement===ed)noteSavedRange=r.cloneRange();
+ }
+ updateNoteFormatStates();
+}
+function noteRestoreSelection(){
+ const ed=document.getElementById('noteContent'),sel=window.getSelection();
+ if(!ed||!sel||!noteSavedRange)return false;
+ try{
+   if(!ed.contains(noteSavedRange.startContainer)||!ed.contains(noteSavedRange.endContainer))return false;
+   ed.focus({preventScroll:true});sel.removeAllRanges();sel.addRange(noteSavedRange);return true;
+ }catch(e){return false;}
+}
+function noteFormat(command,value=null){
+ const ed=document.getElementById('noteContent');if(!ed)return;
+ const restored=noteRestoreSelection();if(!restored)ed.focus();
+ try{document.execCommand('styleWithCSS',false,true);document.execCommand(command,false,value);}catch(e){}
+ const sel=window.getSelection();if(sel?.rangeCount&&ed.contains(sel.anchorNode))noteSavedRange=sel.getRangeAt(0).cloneRange();
+ saveActiveNote();updateNoteFormatStates();
+}
+function noteApplyColor(command,id){
+ const ed=document.getElementById('noteContent'),color=document.getElementById(id)?.value||(command==='foreColor'?'#17233b':'#fff176');
+ if(!ed||!noteRestoreSelection())return;
+ const sel=window.getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed||!ed.contains(sel.anchorNode))return;
+ const range=sel.getRangeAt(0).cloneRange();
+ try{
+   const wrapper=document.createElement('span');
+   if(command==='foreColor')wrapper.style.color=color;
+   else {wrapper.style.backgroundColor=color;wrapper.style.webkitBoxDecorationBreak='clone';wrapper.style.boxDecorationBreak='clone';}
+   wrapper.appendChild(range.extractContents());range.insertNode(wrapper);
+   const after=document.createRange();after.selectNodeContents(wrapper);sel.removeAllRanges();sel.addRange(after);noteSavedRange=after.cloneRange();
+ }catch(e){
+   try{sel.removeAllRanges();sel.addRange(range);document.execCommand(command,false,color);noteSavedRange=sel.getRangeAt(0).cloneRange();}catch(_){}
+ }
+ saveActiveNote();updateNoteFormatStates();
+}
+function noteApplyFontSize(size){if(!noteRestoreSelection())return;document.execCommand('styleWithCSS',false,true);document.execCommand('fontSize',false,String(size));const ed=document.getElementById('noteContent');if(ed)ed.querySelectorAll('font[size]').forEach(f=>{const px={'1':'10px','2':'12px','3':'14px','4':'16px','5':'20px','6':'24px','7':'32px'}[f.getAttribute('size')]||'16px';f.removeAttribute('size');f.style.fontSize=px;});noteRememberSelection();saveActiveNote();}
+function updateNoteFormatStates(){
+ const ed=document.getElementById('noteContent');if(!ed)return;
+ const sel=window.getSelection();let range=null;
+ if(sel?.rangeCount&&ed.contains(sel.anchorNode)&&ed.contains(sel.focusNode))range=sel.getRangeAt(0);
+ else if(noteSavedRange&&ed.contains(noteSavedRange.startContainer)&&ed.contains(noteSavedRange.endContainer))range=noteSavedRange;
+ if(!range)return;
+ if(sel&&range!==sel.getRangeAt?.(0)){try{sel.removeAllRanges();sel.addRange(range);}catch(e){}}
+ [['bold','noteBoldBtn'],['italic','noteItalicBtn'],['underline','noteUnderlineBtn']].forEach(([cmd,id])=>{
+   const b=document.getElementById(id);if(!b)return;let on=false;
+   try{on=!!document.queryCommandState(cmd);}catch(e){}
+   b.classList.toggle('active-tool',on);b.setAttribute('aria-pressed',String(on));
+ });
+ const hb=document.getElementById('noteHighlightBtn');if(hb){let highlighted=false;try{const n=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement;const el=n?.closest('span[style*="background-color"]');highlighted=!!el&&ed.contains(el);}catch(e){}hb.classList.toggle('active-tool',highlighted);hb.setAttribute('aria-pressed',String(highlighted));}
+}
+function applyNoteHighlight(){noteApplyColor('hiliteColor','noteHighlight');}
+function noteRemoveHighlight(){
+ const ed=document.getElementById('noteContent');
+ if(!ed||!noteRestoreSelection())return;
+ const sel=window.getSelection();
+ if(!sel||!sel.rangeCount||sel.isCollapsed||!ed.contains(sel.anchorNode))return;
+ const range=sel.getRangeAt(0).cloneRange();
+ const spans=[...ed.querySelectorAll('span[style]')].filter(span=>{
+   try{return range.intersectsNode(span)&&!!(span.style.backgroundColor||span.style.background);}
+   catch(e){return false;}
+ });
+ spans.forEach(span=>{
+   span.style.removeProperty('background-color');
+   span.style.removeProperty('background');
+   if(!span.getAttribute('style')?.trim())span.removeAttribute('style');
+ });
+ // Also remove native mark elements if the selected range contains them.
+ [...ed.querySelectorAll('mark')].filter(mark=>{try{return range.intersectsNode(mark);}catch(e){return false;}}).forEach(mark=>{
+   const parent=mark.parentNode;while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);parent.removeChild(mark);
+ });
+ try{sel.removeAllRanges();sel.addRange(range);noteSavedRange=range.cloneRange();}catch(e){}
+ saveActiveNote();updateNoteFormatStates();
+}
+
+document.addEventListener('keydown',e=>{const ed=document.getElementById('noteContent');if(!ed||!ed.contains(e.target)||!['Backspace','Delete'].includes(e.key))return;const sel=getSelection();if(!sel||!sel.isCollapsed)return;const node=sel.anchorNode;let adjacent=null;if(node?.nodeType===Node.TEXT_NODE){const offset=sel.anchorOffset;if(e.key==='Backspace'&&offset===0)adjacent=node.previousSibling;if(e.key==='Delete'&&offset===node.textContent.length)adjacent=node.nextSibling;}else if(node?.nodeType===Node.ELEMENT_NODE){adjacent=node.childNodes[e.key==='Backspace'?sel.anchorOffset-1:sel.anchorOffset];}if(adjacent?.nodeType===Node.ELEMENT_NODE&&(adjacent.matches('.note-image-wrap')||adjacent.querySelector?.('.note-image-wrap'))){e.preventDefault();}});
+document.addEventListener('selectionchange',()=>{const ed=document.getElementById('noteContent'),sel=getSelection();if(ed&&sel?.rangeCount&&ed.contains(sel.anchorNode)&&ed.contains(sel.focusNode)){const r=sel.getRangeAt(0);if(!r.collapsed||document.activeElement===ed)noteSavedRange=r.cloneRange();updateNoteFormatStates();}});
+function getSelectedNoteImage(){const ed=document.getElementById('noteContent');return ed?.querySelector('.note-image-wrap.selected')||null;}
+function selectNoteImage(wrap){document.querySelectorAll('.note-image-wrap.selected').forEach(x=>x.classList.remove('selected'));if(wrap)wrap.classList.add('selected');}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.note-image-wrap')&&!e.target.closest('.note-toolbar'))selectNoteImage(null);});
+function initNoteImageControls(){
+ const ed=document.getElementById('noteContent');if(!ed)return;
+ ed.querySelectorAll('.note-image-resize').forEach(h=>h.remove());ed.querySelectorAll('.note-image-wrap').forEach(w=>{delete w.dataset.controlsReady;});
+ ed.querySelectorAll('img').forEach(img=>{
+  let w=img.parentElement?.classList.contains('note-image-wrap')?img.parentElement:null;
+  if(!w){w=document.createElement('span');w.className='note-image-wrap';const width=Math.min(img.naturalWidth||360,560);w.style.width=width+'px';w.style.height=Math.max(70,Math.round(width*(img.naturalHeight||240)/(img.naturalWidth||360)))+'px';img.replaceWith(w);w.appendChild(img);}
+  setupNoteImageWrap(w);
+ });
+}
+function setupNoteImageWrap(w){
+ if(w.dataset.controlsReady)return;w.dataset.controlsReady='1';w.draggable=false;
+ if(!w.style.position||w.style.position!=='absolute'){const l=w.offsetLeft||24,t=w.offsetTop||24;w.style.position='absolute';w.style.left=l+'px';w.style.top=t+'px';w.style.transform='none';} else {if(!w.style.left)w.style.left='24px';if(!w.style.top)w.style.top='24px';}
+ const img=w.querySelector('img');if(img){img.draggable=false;img.style.pointerEvents='none';}
+ const handle=document.createElement('span');handle.className='note-image-resize';handle.title='Drag to resize image';w.appendChild(handle);
+ const del=document.createElement('button');del.type='button';del.className='note-image-delete';del.title='Delete image';del.textContent='×';del.setAttribute('contenteditable','false');w.appendChild(del);
+ del.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();});
+ del.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();w.remove();saveActiveNote();});
+ w.addEventListener('click',e=>{e.stopPropagation();selectNoteImage(w);});
+ w.addEventListener('pointerdown',e=>{
+  if(e.target===handle||e.target===del||e.button!==0)return;
+  selectNoteImage(w);const tr=parseFloat(w.style.left)||0,ty=parseFloat(w.style.top)||0;
+  window.notePointerDrag={wrap:w,mode:'move',startX:e.clientX,startY:e.clientY,startLeft:tr,startTop:ty,moved:false,pointerId:e.pointerId};
+  w.setPointerCapture?.(e.pointerId);w.classList.add('is-moving');e.preventDefault();
+ });
+ handle.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();selectNoteImage(w);const r=w.getBoundingClientRect();window.notePointerDrag={wrap:w,mode:'resize',startX:e.clientX,startY:e.clientY,startW:r.width,startH:r.height,pointerId:e.pointerId};w.setPointerCapture?.(e.pointerId);});
+ const move=e=>{const d=window.notePointerDrag;if(!d||d.wrap!==w||d.pointerId!==e.pointerId)return;const dx=e.clientX-d.startX,dy=e.clientY-d.startY;if(d.mode==='resize'){w.style.width=Math.max(70,Math.min(1800,d.startW+dx))+'px';w.style.height=Math.max(50,Math.min(1800,d.startH+dy))+'px';}else{d.moved=Math.abs(dx)+Math.abs(dy)>3;if(d.moved){const nx=Math.max(0,d.startLeft+dx),ny=Math.max(0,d.startTop+dy);w.style.left=nx+'px';w.style.top=ny+'px';}}};
+ const finish=e=>{const d=window.notePointerDrag;if(!d||d.wrap!==w||d.pointerId!==e.pointerId)return;w.classList.remove('is-moving');window.notePointerDrag=null;saveActiveNote();};
+ w.addEventListener('pointermove',move);w.addEventListener('pointerup',finish);w.addEventListener('pointercancel',finish);
+}
+function deleteSelectedNoteImage(){const w=getSelectedNoteImage();if(!w){alert('Select an image first.');return;}w.remove();saveActiveNote();}
+function insertNoteImage(){
+ const picker=document.createElement('input');picker.type='file';picker.accept='image/*';
+ picker.onchange=()=>{const file=picker.files?.[0];if(!file)return;if(file.size>8000000){alert('Choose an image smaller than 8 MB.');return;}
+ const reader=new FileReader();reader.onload=()=>{const ed=document.getElementById('noteContent');if(!ed)return;
+ noteRestoreSelection();let left=28,top=28;const sel=getSelection();
+ if(sel&&sel.rangeCount&&ed.contains(sel.anchorNode)){const r=sel.getRangeAt(0).getBoundingClientRect(),er=ed.getBoundingClientRect();if(r.width||r.height){left=Math.max(0,r.left-er.left+ed.scrollLeft);top=Math.max(0,r.bottom-er.top+ed.scrollTop+8);}}
+ const wrap=document.createElement('span');wrap.className='note-image-wrap';wrap.contentEditable='false';wrap.style.position='absolute';wrap.style.left=left+'px';wrap.style.top=top+'px';wrap.style.width='360px';wrap.style.height='240px';
+ const img=document.createElement('img');img.src=reader.result;img.alt='Inserted note image';img.onload=()=>{wrap.style.height=Math.max(70,Math.round((parseFloat(wrap.style.width)||360)*img.naturalHeight/img.naturalWidth))+'px';saveActiveNote();};wrap.appendChild(img);ed.appendChild(wrap);setupNoteImageWrap(wrap);selectNoteImage(wrap);saveActiveNote();};reader.readAsDataURL(file);};picker.click();
+}
+function dropNoteImage(e){e.preventDefault();e.currentTarget.classList.remove('drag-ready');const wrap=window.noteDraggingImage;if(!wrap)return;const range=document.caretRangeFromPoint?document.caretRangeFromPoint(e.clientX,e.clientY):null;if(range&&e.currentTarget.contains(range.startContainer)){range.insertNode(wrap);selectNoteImage(wrap);saveActiveNote();}}
+function resizeSelectedNoteImage(factor){const wrap=getSelectedNoteImage();if(!wrap){alert('Select an image first.');return;}const w=Math.max(70,Math.min(1600,(wrap.getBoundingClientRect().width||360)*factor));const h=(wrap.getBoundingClientRect().height||240)*w/(wrap.getBoundingClientRect().width||360);wrap.style.width=Math.round(w)+'px';wrap.style.height=Math.round(h)+'px';saveActiveNote();}
+function cropSelectedNoteImage(){const wrap=getSelectedNoteImage(),img=wrap?.querySelector('img');if(!img){alert('Select an image first, then choose Crop image.');return;}if(!window.Cropper){alert('The crop tool could not load. Check your internet connection and try again.');return;}const modal=document.createElement('div');modal.className='crop-modal';modal.innerHTML=`<div class="crop-card"><h3>Crop image</h3><div class="crop-image-stage"><img id="noteCropTarget" src="${img.src}"></div><div class="crop-actions"><button class="secondary" id="cropCancel">Cancel</button><button id="cropApply">Apply crop</button></div></div>`;document.body.appendChild(modal);const target=modal.querySelector('#noteCropTarget');const cropper=new Cropper(target,{viewMode:1,autoCropArea:.9,background:false,zoomable:true,rotatable:true});modal.querySelector('#cropCancel').onclick=()=>{cropper.destroy();modal.remove();};modal.querySelector('#cropApply').onclick=()=>{const canvas=cropper.getCroppedCanvas({maxWidth:1800,maxHeight:1800,imageSmoothingQuality:'high'});img.src=canvas.toDataURL('image/png');cropper.destroy();modal.remove();saveActiveNote();};}
+function changeNotePaperStyle(style){const sheet=document.getElementById('paperSheet');if(!sheet)return;sheet.className='paper-sheet paper-'+style;const n=notesCache.find(x=>x.id===activeNoteId);if(n){n.paperStyle=style;notesSaveAll();}}
+function changeNotePaperColor(color){const sheet=document.getElementById('paperSheet');if(sheet)sheet.style.backgroundColor=color;const n=notesCache.find(x=>x.id===activeNoteId);if(n){n.paperColor=color;notesSaveAll();}}
+function toggleNotesFullscreen(){const panel=document.getElementById('notesEditorPanel');if(!panel)return;if(document.fullscreenElement){document.exitFullscreen?.();}else{panel.requestFullscreen?.().then(()=>{document.querySelector('.note-fullscreen-exit')?.style.setProperty('display','inline-flex','important');}).catch(()=>alert('Full screen is not available in this browser.'));}}
+function toggleOneNoteTool(id,btn){const el=document.getElementById(id);if(!el)return;const collapsed=el.classList.toggle('collapsed');btn.textContent=collapsed?'⌄':'⌃';btn.setAttribute('aria-expanded',String(!collapsed));btn.classList.toggle('active-tool',collapsed);}
+function noteToggleSubtoolbar(id,button){const el=document.getElementById(id);if(!el)return;const open=el.classList.toggle('note-subtoolbar-open');if(button){button.classList.toggle('active-tool',open);button.setAttribute('aria-expanded',String(open));}}
+function toggleNoteToolbar(){const panel=document.getElementById('notesEditorPanel');if(!panel)return;const hidden=panel.classList.toggle('note-tools-hidden');const b=document.getElementById('noteAllToolsToggle');if(b){b.textContent=hidden?'☰ Show tools':'☰ Hide tools';b.classList.toggle('active-tool',hidden);}}
+function setNoteToolbarScale(value){const panel=document.getElementById('notesEditorPanel');if(panel)panel.style.setProperty('--note-tool-scale',Number(value)/100);const out=document.getElementById('noteToolbarScaleValue');if(out)out.textContent=value+'%';}
+
+function initNoteCanvas(note){const sheet=document.getElementById('paperSheet'),canvas=document.getElementById('noteDrawCanvas');if(!sheet||!canvas)return;noteStrokes=Array.isArray(note.strokes)?note.strokes:[];noteCanvasCtx=canvas.getContext('2d');const redraw=()=>{const dpr=window.devicePixelRatio||1,w=sheet.clientWidth,h=sheet.scrollHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';noteCanvasCtx.setTransform(dpr,0,0,dpr,0,0);noteStrokes.forEach(st=>drawStroke(st));if(noteCurrentStroke)drawStroke(noteCurrentStroke);};redraw();if(noteCanvasResizeObserver)noteCanvasResizeObserver.disconnect();noteCanvasResizeObserver=new ResizeObserver(redraw);noteCanvasResizeObserver.observe(sheet);canvas.onpointerdown=e=>{if(!noteDrawing)return;canvas.setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect();noteCurrentStroke={color:noteEraser?'#ffffff':document.getElementById('notePenColor').value,size:Number(document.getElementById('notePenSize').value),erase:noteEraser,points:[[e.clientX-r.left,e.clientY-r.top]]};drawStroke(noteCurrentStroke);};canvas.onpointermove=e=>{if(!noteCurrentStroke)return;const r=canvas.getBoundingClientRect();noteCurrentStroke.points.push([e.clientX-r.left,e.clientY-r.top]);redraw();};const finish=()=>{if(noteCurrentStroke){noteStrokes.push(noteCurrentStroke);noteCurrentStroke=null;saveNoteStrokes();}};canvas.onpointerup=finish;canvas.onpointercancel=finish;const scroll=document.getElementById('paperScroll');scroll.onscroll=()=>{if(scroll.scrollTop+scroll.clientHeight>=scroll.scrollHeight-280){const next=Math.max(sheet.scrollHeight+1200,scroll.scrollTop+scroll.clientHeight+1200);sheet.style.minHeight=next+'px';const ed=document.getElementById('noteContent');if(ed)ed.style.minHeight=next+'px';}};redraw();}
+function drawStroke(st){if(!noteCanvasCtx||!st.points?.length)return;const c=noteCanvasCtx;c.save();c.globalCompositeOperation=st.erase?'destination-out':'source-over';c.strokeStyle=st.color;c.fillStyle=st.color;c.lineWidth=st.size;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(...st.points[0]);for(let i=1;i<st.points.length;i++)c.lineTo(...st.points[i]);if(st.points.length===1){c.arc(st.points[0][0],st.points[0][1],st.size/2,0,Math.PI*2);c.fill();}else c.stroke();c.restore();}
+function saveNoteStrokes(){const n=notesCache.find(x=>x.id===activeNoteId);if(n){n.strokes=noteStrokes;n.updated=Date.now();notesSaveAll();}}
+function toggleNoteDraw(){noteDrawing=!noteDrawing;document.getElementById('paperSheet')?.classList.toggle('drawing',noteDrawing);const b=document.getElementById('noteDrawToggle');if(b){b.textContent=noteDrawing?'✓ Drawing mode on':'✍️ Start writing by hand';b.classList.toggle('active-tool',noteDrawing);}const st=document.getElementById('noteDrawStatus');if(st)st.textContent=noteDrawing?'Draw with your mouse, stylus, or touchscreen.':'Scroll down to continue your paper.';}
+function setNoteEraser(v){noteEraser=(v===true&&!noteEraser);if(!noteDrawing)toggleNoteDraw();document.querySelectorAll('#noteDrawingToolbar button').forEach(b=>b.classList.remove('active-tool'));const btn=document.querySelector(`#noteDrawingToolbar button[onclick=\"setNoteEraser(${v})\"]`);if(btn&&noteEraser===v)btn.classList.add('active-tool');const pen=document.querySelector('#noteDrawingToolbar button[onclick=\"setNoteEraser(false)\"]');if(pen&&!noteEraser)pen.classList.add('active-tool');const st=document.getElementById('noteDrawStatus');if(st)st.textContent=noteEraser?'Eraser selected. Click Eraser again to return to pen.':'Pen selected.';}
+function undoNoteStroke(){noteStrokes.pop();const sheet=document.getElementById('paperSheet');if(sheet)initNoteCanvas(notesCache.find(x=>x.id===activeNoteId)||{});saveNoteStrokes();}
+function clearNoteDrawing(){if(!confirm('Clear all handwriting on this note?'))return;noteStrokes=[];const sheet=document.getElementById('paperSheet');if(sheet)initNoteCanvas(notesCache.find(x=>x.id===activeNoteId)||{});saveNoteStrokes();}
+function renderNotesList(filter=''){const holder=document.getElementById('notesList');if(!holder)return;const q=(document.getElementById('noteSearch')?.value||'').toLowerCase(),folder=(document.getElementById('noteFolderFilter')?.value||'').toLowerCase();const list=notesCache.filter(n=>(!q||[n.title,n.content,n.tags,n.folder].join(' ').toLowerCase().includes(q))&&(!folder||(n.folder||'').toLowerCase().includes(folder)));holder.innerHTML=list.length?list.sort((a,b)=>(b.updated||0)-(a.updated||0)).map(n=>`<div class="note-item ${n.id===activeNoteId?'active':''}" onclick="openNote('${n.id}')"><b>${escapeHTML(n.title||'Untitled')}</b><small style="display:block;color:var(--muted)">${escapeHTML(n.folder||'General')} · ${new Date(n.updated||Date.now()).toLocaleDateString()}</small></div>`).join(''):'<p class="muted">No matching notes.</p>';}
+function filterNotes(){renderNotesList();}
+function createNote(){const n={id:'n'+Date.now()+Math.random().toString(16).slice(2,6),title:'Untitled Note',folder:'General',tags:'',content:'',updated:Date.now()};notesCache.unshift(n);activeNoteId=n.id;notesSaveAll();renderNotesStudio();document.getElementById('noteTitle')?.focus();}
+function openNote(id){saveActiveNote();activeNoteId=id;renderNotesStudio();}
+function saveActiveNote(){const n=notesCache.find(x=>x.id===activeNoteId);if(!n)return;n.title=document.getElementById('noteTitle')?.value||'Untitled Note';n.folder=document.getElementById('noteFolder')?.value||'General';n.tags=document.getElementById('noteTags')?.value||'';const contentNode=document.getElementById('noteContent');if(contentNode){const clean=contentNode.cloneNode(true);clean.querySelectorAll('.note-image-resize,.note-image-delete').forEach(h=>h.remove());n.content=clean.innerHTML;}else n.content='';n.strokes=noteStrokes;n.paperStyle=document.getElementById('notePaperStyle')?.value||n.paperStyle||'ruled';n.paperColor=document.getElementById('notePaperColor')?.value||n.paperColor||'#ffffff';n.updated=Date.now();notesSaveAll();const status=document.getElementById('noteSaveStatus');if(status)status.textContent='✓ Saved on this device';renderNotesList();}
+function downloadTextFile(name,text,type='text/html'){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportActiveNote(){saveActiveNote();const n=notesCache.find(x=>x.id===activeNoteId);if(n)downloadTextFile((n.title||'note').replace(/[^a-z0-9-_]+/gi,'_')+'.html',`<!doctype html><meta charset="utf-8"><title>${escapeHTML(n.title)}</title><h1>${escapeHTML(n.title)}</h1>${n.content}`);}
+function exportAllNotes(){saveActiveNote();downloadTextFile('StudyHub_Notes_Backup.json',JSON.stringify(notesCache,null,2),'application/json');}
+function deleteActiveNote(){if(!confirm('Delete this note?'))return;notesCache=notesCache.filter(n=>n.id!==activeNoteId);activeNoteId=notesCache[0]?.id||null;notesSaveAll();if(!notesCache.length)createNote();else renderNotesStudio();}
+
+// Upload & Study: read one or more files and create different test formats.
+function showFileStudio(){
+    setGameHeader(false);
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showHome()">← Back to Home</span><h1>📄 Upload & Study</h1><p class="muted">Upload one or more modules or reviewers. Choose the test format and question count before generating your practice test.</p>
+    <div class="upload-panel"><div class="upload-drop"><h2>Choose your study files</h2><p class="muted">Supported formats: PDF, DOCX, and TXT. You can select multiple files. Maximum 15 MB per file. Text is processed in your browser.</p><input id="studyFile" type="file" multiple accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><div id="fileStatus" class="file-status">No files selected yet.</div></div>
+    <div class="file-quiz-options"><div><label for="fileTestType">Type of test</label><select id="fileTestType"><option value="multiple">Multiple Choice</option><option value="identification">Identification</option><option value="truefalse">True or False</option></select></div><div><label for="fileQuestionCount">Number of questions</label><select id="fileQuestionCount"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="custom">Custom (21-100)</option></select><input id="customFileQuestionCount" type="number" min="21" max="100" placeholder="Enter 21 to 100" style="display:none"></div><div><label for="fileDifficulty">Difficulty</label><select id="fileDifficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div></div>
+    <button id="generateFileQuiz" onclick="generateFileQuiz()" disabled>Generate Test</button></div><div id="fileQuizArea"></div></div></section>`;
+    document.getElementById('studyFile').addEventListener('change',handleStudyFiles);
+    document.getElementById('fileQuestionCount').addEventListener('change',e=>{document.getElementById('customFileQuestionCount').style.display=e.target.value==='custom'?'block':'none';});
+}
+async function extractStudyFile(file){
+    const ext=file.name.split('.').pop().toLowerCase();let text='';
+    if(ext==='txt')text=await file.text();
+    else if(ext==='docx'){
+        if(!window.mammoth)throw new Error('Word document reader did not load. Refresh the page and try again.');
+        const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});text=result.value||'';
+    }else if(ext==='pdf'){
+        if(!window.pdfjsLib)throw new Error('PDF reader did not load. Refresh the page and try again.');
+        pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let pages=[];
+        for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n);const content=await page.getTextContent();pages.push(content.items.map(item=>item.str).join(' '));}
+        text=pages.join('\n');
+    }else throw new Error(file.name+': unsupported file type.');
+    text=text.replace(/\s+/g,' ').trim();
+    if(text.length<80)throw new Error(file.name+': not enough readable text. Scanned PDFs may need OCR first.');
+    return text;
+}
+async function handleStudyFiles(event){
+    const files=[...event.target.files],status=document.getElementById('fileStatus'),button=document.getElementById('generateFileQuiz');
+    uploadedStudyText='';uploadedStudyName='';uploadedStudyFiles=[];button.disabled=true;
+    if(!files.length){status.textContent='No files selected yet.';return;}
+    if(files.some(f=>f.size>15*1024*1024)){status.textContent='Each file must be under 15 MB. Please select your files again.';return;}
+    status.textContent=`Reading ${files.length} file(s)...`;
+    try{
+        const parts=[];
+        for(const file of files){const text=await extractStudyFile(file);parts.push({name:file.name,text});}
+        uploadedStudyFiles=parts;uploadedStudyText=parts.map(x=>x.text).join('\n');uploadedStudyName=parts.map(x=>x.name).join(', ');button.disabled=false;
+        status.textContent=`Ready: ${parts.length} file(s), ${(uploadedStudyText.length).toLocaleString()} characters extracted.`;
+    }catch(err){status.textContent=err.message||'Could not read the selected files.';uploadedStudyFiles=[];uploadedStudyText='';}
+}
+function cleanStudySentence(s){
+    return s.replace(/\s+/g,' ').replace(/[•▪●]/g,' ').replace(/^\s*\d+[.)]\s*/,'').replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9.,;:!?()%-]+$/g,'').trim();
+}
+function studySentences(text){
+    const normalized=text.replace(/\r/g,'\n').replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
+    return [...new Set((normalized.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(cleanStudySentence).filter(x=>x.length>=35&&x.length<=360&&!/^page\s+\d+/i.test(x)&&!/^https?:/i.test(x)))];
+}
+const studyStopWords=new Set('which there their about these those because between through where while would could should after before other being using known often first second third that this from with have has into than then them they your also most such some very what when were been each both only over under'.split(' '));
+function studyTerms(text){
+    const counts={};(text.match(/\b[A-Za-z][A-Za-z-]{3,}\b/g)||[]).forEach(w=>{const k=w.toLowerCase();if(!studyStopWords.has(k))counts[k]=(counts[k]||0)+1;});
+    return Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+}
+function escapeRegExp(value){return value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function studyDefinitions(sentences){
+    const defs=[];
+    sentences.forEach(sentence=>{
+        const m=sentence.match(/^([A-Z][A-Za-z0-9 -]{2,35}?)\s+(?:is|are|refers to|means|is defined as)\s+(.{20,})$/);
+        if(m){const term=m[1].trim();if(term.split(/\s+/).length<=4&&!/^(the|this|these|those|there|it)\b/i.test(term))defs.push({term,definition:m[2].trim(),source:sentence});}
+    });
+    return defs;
+}
+function makeStudyMCQ(sentences,text,count,difficulty){
+    const terms=studyTerms(text),defs=shuffle(studyDefinitions(sentences)),out=[],seen=new Set();
+    for(const item of defs){
+        if(out.length>=count)break;
+        const distractors=shuffle([...new Set(defs.map(d=>d.term).filter(t=>t.toLowerCase()!==item.term.toLowerCase()))]).slice(0,3);
+        if(distractors.length<3)continue;
+        const options=shuffle([item.term,...distractors]);
+        const q=`Which term is described? ${item.definition}`;
+        const key=q.toLowerCase();if(seen.has(key))continue;seen.add(key);
+        out.push({q,options,answer:options.indexOf(item.term),explanation:item.source,type:'multiple'});
+    }
+    const candidates=shuffle(sentences);
+    for(const sentence of candidates){
+        if(out.length>=count)break;
+        const words=(sentence.match(/\b[A-Za-z][A-Za-z-]{4,}\b/g)||[]).filter(w=>!studyStopWords.has(w.toLowerCase()));
+        if(!words.length)continue;
+        const target=shuffle(words)[0],blank=sentence.replace(new RegExp('\\b'+escapeRegExp(target)+'\\b','i'),'________');
+        const distractors=shuffle([...new Set(terms.filter(w=>w!==target.toLowerCase()&&Math.abs(w.length-target.length)<=(difficulty==='hard'?7:4))) ]).slice(0,3);
+        if(distractors.length<3)continue;
+        const options=shuffle([target,...distractors]),key=blank.toLowerCase();if(seen.has(key))continue;seen.add(key);
+        out.push({q:blank,options,answer:options.indexOf(target),explanation:sentence,type:'multiple'});
+    }
+    return out.slice(0,count);
+}
+function makeIdentification(sentences,count){
+    const out=[],seen=new Set();
+    shuffle(studyDefinitions(sentences)).forEach(item=>{
+        if(out.length>=count)return;
+        const key=item.definition.toLowerCase();if(seen.has(key))return;seen.add(key);
+        out.push({q:item.definition,answer:item.term,explanation:item.source,type:'identification'});
+    });
+    return out.slice(0,count);
+}
+function makeTrueFalse(sentences,count,text){
+    const definitions=shuffle(studyDefinitions(sentences)),candidates=shuffle(sentences),trueItems=[],falseItems=[],seen=new Set();
+    const definedTerms=[...new Set(definitions.map(d=>d.term))];
+    const addTrue=sentence=>{const key=sentence.toLowerCase();if(!seen.has(key)){seen.add(key);trueItems.push({q:sentence,answer:true,explanation:sentence,type:'truefalse'});}};
+    const addFalse=(source,term,replacement)=>{
+        if(!term||!replacement||term.toLowerCase()===replacement.toLowerCase())return;
+        const altered=source.replace(new RegExp('\\b'+escapeRegExp(term)+'\\b','i'),replacement);
+        const key=altered.toLowerCase();
+        if(altered!==source&&!seen.has(key)){seen.add(key);falseItems.push({q:altered,answer:false,explanation:source,type:'truefalse'});}
+    };
+    // Prefer definition statements because their key terms can be replaced with another term from the same material.
+    definitions.forEach(item=>{
+        if(definedTerms.length>1){
+            const replacement=shuffle(definedTerms.filter(t=>t.toLowerCase()!==item.term.toLowerCase()))[0];
+            addFalse(item.source,item.term,replacement);
+        }
+    });
+    // If the source has few formal definitions, create false statements by replacing a named term with another distinct term.
+    if(falseItems.length<Math.floor(count/2)){
+        const namedTerms=[...new Set((text.match(/\b[A-Z][A-Za-z-]{3,}\b/g)||[]))];
+        const replacementPool=[...new Set([...definedTerms,...namedTerms])];
+        candidates.forEach(sentence=>{
+            if(falseItems.length>=Math.floor(count/2))return;
+            const termCandidates=replacementPool.filter(t=>new RegExp('\\b'+escapeRegExp(t)+'\\b','i').test(sentence));
+            if(!termCandidates.length)return;
+            const term=termCandidates.sort((x,y)=>y.length-x.length)[0];
+            const replacement=shuffle(replacementPool.filter(t=>t.toLowerCase()!==term.toLowerCase()&&!sentence.toLowerCase().includes(t.toLowerCase())))[0];
+            addFalse(sentence,term,replacement);
+        });
+    }
+    // Use a balanced answer key. Never fill the test with true statements only.
+    const trueNeeded=Math.ceil(count/2),falseNeeded=Math.floor(count/2);
+    candidates.forEach(sentence=>{if(trueItems.length<trueNeeded)addTrue(sentence);});
+    return shuffle([...trueItems.slice(0,trueNeeded),...falseItems.slice(0,falseNeeded)]).slice(0,count);
+}
+function generateFileQuiz(){
+    if(!uploadedStudyText){alert('Upload at least one file first.');return;}
+    const countSelect=document.getElementById('fileQuestionCount');let count=Number(countSelect.value);
+    if(countSelect.value==='custom'){count=Number(document.getElementById('customFileQuestionCount').value);if(!Number.isInteger(count)||count<21||count>100){alert('Enter a whole number from 21 to 100.');return;}}
+    const type=document.getElementById('fileTestType').value,difficulty=document.getElementById('fileDifficulty').value,sentences=studySentences(uploadedStudyText);
+    try{
+        if(sentences.length<3)throw new Error('The selected files do not contain enough readable sentences.');
+        if(type==='multiple')fileQuizQuestions=makeStudyMCQ(sentences,uploadedStudyText,count,difficulty);
+        else if(type==='identification')fileQuizQuestions=makeIdentification(sentences,count);
+        else fileQuizQuestions=makeTrueFalse(sentences,count,uploadedStudyText);
+        if(!fileQuizQuestions.length)throw new Error('Could not create this test type from the selected material. Try another test type or upload files with more text.');
+        if(fileQuizQuestions.length<count)alert(`Only ${fileQuizQuestions.length} suitable questions could be created from these files.`);
+        fileQuizSource=uploadedStudyFiles.map(x=>x.name).join(', ');renderFileQuiz(type);
+    }catch(err){alert(err.message||'Could not generate questions from these files.');}
+}
+function renderFileQuiz(type){
+    setGameHeader(true);
+    const area=document.getElementById('fileQuizArea'),title={multiple:'Multiple Choice',identification:'Identification',truefalse:'True or False'}[type];
+    const questionHTML=fileQuizQuestions.map((q,i)=>{
+        let answerUI='';
+        if(type==='multiple')answerUI=q.options.map((o,j)=>`<label><input type="radio" name="fq${i}" value="${j}" required> ${String.fromCharCode(65+j)}. ${escapeHTML(o)}</label>`).join('');
+        else if(type==='truefalse')answerUI=`<label><input type="radio" name="fq${i}" value="true" required> True</label><label><input type="radio" name="fq${i}" value="false" required> False</label>`;
+        else answerUI=`<input type="text" name="fq${i}" placeholder="Type your answer" required>`;
+        return `<div class="question"><h3>${i+1}. ${escapeHTML(q.q)}</h3>${answerUI}</div>`;
+    }).join('');
+    area.innerHTML=`<h2 style="margin-top:25px">${title} Test</h2><p class="muted">${fileQuizQuestions.length} questions from: ${escapeHTML(fileQuizSource)}</p><form id="uploadedQuizForm">${questionHTML}<button type="submit">Submit Answers</button></form><div id="uploadedQuizResult"></div>`;
+    document.getElementById('uploadedQuizForm').onsubmit=function(e){
+        e.preventDefault();const form=e.currentTarget;let score=0,feedback='';
+        fileQuizQuestions.forEach((q,i)=>{
+            const field=form.elements[`fq${i}`];let userAnswer='',isCorrect=false,correctText='';
+            if(type==='multiple'){const chosen=form.querySelector(`input[name="fq${i}"]:checked`);const n=Number(chosen.value);userAnswer=q.options[n];isCorrect=n===q.answer;correctText=q.options[q.answer];}
+            else if(type==='truefalse'){const chosen=form.querySelector(`input[name="fq${i}"]:checked`);userAnswer=chosen.value==='true'?'True':'False';isCorrect=(chosen.value==='true')===q.answer;correctText=q.answer?'True':'False';}
+            else if(type==='identification'){userAnswer=field.value.trim();isCorrect=userAnswer.toLowerCase().replace(/[^a-z0-9]/g,'')===q.answer.toLowerCase().replace(/[^a-z0-9]/g,'');correctText=q.answer;}
+            else{userAnswer=field.value.trim();isCorrect=userAnswer.toLowerCase().replace(/[^a-z0-9]/g,'')===q.answer.toLowerCase().replace(/[^a-z0-9]/g,'');correctText=q.answer;}
+            if(isCorrect)score++;
+            feedback+=`<div class="${isCorrect?'question':'wrong'}"><b>${i+1}. ${isCorrect?'Correct':'Incorrect'}</b><p>Your answer: ${escapeHTML(userAnswer||'No answer')}</p><p class="correct">Correct answer: ${escapeHTML(correctText)}</p><p>Source: ${escapeHTML(q.explanation)}</p></div>`;
+        });
+        const total=fileQuizQuestions.length,percentage=Math.round(score/total*100),scoring=applyQuizScoring(score,total,5),{wrong,actualRP,earnedXP}=scoring;
+        form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true);
+        const result=document.getElementById('uploadedQuizResult');
+        result.innerHTML=`<div class="result"><h2>Test Results</h2><p>Score: ${score} / ${total}</p><p>Percentage: ${percentage}%</p><p>Correct: ${score} | Incorrect: ${wrong}</p><p>Rank Points: ${actualRP>=0?'+':''}${actualRP} RP</p><p>Experience: +${earnedXP} XP</p><p>Current Rank: ${getRank().name}</p><p>${percentage>=75?'Great work!':'Review the answer key below and try again.'}</p></div><h2 style="margin-top:22px">Answer Key</h2>${feedback}<button onclick="showHome()">Return Home</button><button class="secondary" onclick="showFileStudio()">Create Another Test</button>`;
+        result.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+}
+
+function showSettings(){
+    const wasOnline=!!onlineCurrentCode && !!onlinePollTimer;
+    const wasLocal=!!duelState || !!duelDraft;
+    if(wasOnline) gameReturnAction=()=>openOnlineMatch(onlineCurrentCode);
+    else if(wasLocal) gameReturnAction=()=>{if(duelDraft)renderDuelCreation();else renderDuelTurn();};
+    else if(document.getElementById('quizForm')) gameReturnAction=()=>renderSubject();
+    else if(document.getElementById('uploadedQuizForm')) gameReturnAction=()=>showFileStudio();
+    else gameReturnAction=null;
+    const backLabel=gameReturnAction?'← Back to Game':'← Back';
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page settings-card"><span class="back" onclick="returnFromSettings()">${backLabel}</span><h1>⚙️ Settings</h1><p class="muted">Customize your StudyHub profile and appearance on this device.</p>
+    <div class="settings-row"><div><b>Username</b><p class="muted">Your display name on this device.</p></div><input id="profileName" type="text" value="${escapeHTML(profile.username||'Student')}" style="max-width:240px"></div>
+    <div class="settings-row"><div><b>Profile picture</b><p class="muted">Choose an image from your device.</p></div><input id="profileImage" type="file" accept="image/*" style="max-width:230px"></div>
+    <div class="settings-row"><div><b>Dark mode</b><p class="muted">Change the website appearance.</p></div><button onclick="toggleDarkMode()">${profile.darkMode?'Switch to Light':'Switch to Dark'}</button></div>
+    <div class="settings-row"><div><b>StudyHub Player</b><p class="muted">You are using a guest player identity. Keep this browser data to keep the same identity.</p><div class="auth-account" id="accountDetails">${escapeHTML(profile.username || currentUser?.user_metadata?.display_name || "Guest Player")}</div><button class="danger" onclick="signOutStudyHub()">Reset Player Session</button></div></div>
+    <button onclick="saveSettings()">Save Settings</button><button class="secondary" onclick="returnFromSettings()">Cancel</button><div id="settingsMessage"></div></div></section>`;
+}
+function toggleDarkMode(){profile.darkMode=!profile.darkMode;document.body.classList.toggle('dark',profile.darkMode);saveProfile();showSettings();}
+async function saveSettings(){
+    const name=document.getElementById('profileName').value.trim();
+    if(!name){alert('Please enter a display name.');return;}
+    profile.username=name;
+    const file=document.getElementById('profileImage').files[0];
+    const message=document.getElementById('settingsMessage');
+    try{
+        if(file){
+            if(!file.type.startsWith('image/'))throw new Error('Choose an image file.');
+            if(file.size>5000000)throw new Error('Choose an image smaller than 5 MB.');
+            profile.avatar=await new Promise((resolve,reject)=>{
+                const reader=new FileReader();
+                reader.onerror=()=>reject(new Error('Could not read the image.'));
+                reader.onload=()=>{
+                    const img=new Image();
+                    img.onerror=()=>reject(new Error('Could not open the image.'));
+                    img.onload=()=>{
+                        const canvas=document.createElement('canvas');
+                        const scale=Math.min(1,160/Math.max(img.width,img.height));
+                        canvas.width=Math.max(1,Math.round(img.width*scale));
+                        canvas.height=Math.max(1,Math.round(img.height*scale));
+                        canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg',0.7));
+                    };
+                    img.src=reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        saveProfile();
+        if(message)message.textContent='Profile saved on this device.';
+        returnFromSettings();
+    }catch(e){console.error(e);if(message)message.textContent=e.message||'Could not save profile.';else alert(e.message);}
+}
+
+let onlinePollTimer = null;
+let onlineCountdownTimer = null;
+let onlineLastRenderKey = null;
+let onlineCurrentCode = null;
+let onlineCurrentMatch = null;
+let onlinePlayerIdentity = {name:'', avatar:''};
+try { onlinePlayerIdentity = {...onlinePlayerIdentity, ...(JSON.parse(localStorage.getItem('studyHubOnlineIdentity')||'{}')||{})}; } catch(e) {}
+function getOnlineIdentity(){
+    return {name:(onlinePlayerIdentity.name||profile.username||'Player').trim().slice(0,24)||'Player', avatar:onlinePlayerIdentity.avatar||profile.avatar||''};
+}
+function renderOnlineIdentitySettings(){
+    const id=getOnlineIdentity();
+    return `<div class="form-box online-identity-box"><h2>Online Player Customization</h2><p class="muted">Choose the name and profile picture other players will see. This is saved on this browser and does not use your StudyHub account profile.</p>
+      <label for="onlinePlayerName">Online display name</label><input id="onlinePlayerName" type="text" maxlength="24" value="${onlineEscape(id.name)}" placeholder="Your online name">
+      <div class="settings-row"><div><b>Online profile picture</b><p class="muted">Choose an image for your online matches.</p></div><input id="onlinePlayerAvatar" type="file" accept="image/*" style="max-width:230px"></div>
+      <div class="profile-identity" style="margin-top:12px"><img id="onlineAvatarPreview" class="avatar" src="${id.avatar||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2268%22 height=%2268%22 viewBox=%220 0 68 68%22%3E%3Crect width=%2268%22 height=%2268%22 rx=%2234%22 fill=%22%23dbeafe%22/%3E%3Ctext x=%2234%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2236%22%3E👤%3C/text%3E%3C/svg%3E'}" alt="Online avatar preview"><b id="onlineNamePreview">${onlineEscape(id.name)}</b></div>
+      <button onclick="saveOnlineIdentity()">Save Online Profile</button><p id="onlineIdentityStatus" class="muted"></p></div>`;
+}
+async function saveOnlineIdentity(){
+    const name=(document.getElementById('onlinePlayerName')?.value||'').trim();
+    const status=document.getElementById('onlineIdentityStatus');
+    if(!name){if(status)status.textContent='Enter a display name.';return;}
+    try{
+      const file=document.getElementById('onlinePlayerAvatar')?.files?.[0];
+      let avatar=onlinePlayerIdentity.avatar||profile.avatar||'';
+      if(file){
+        if(!file.type.startsWith('image/'))throw new Error('Choose an image file.');
+        if(file.size>5000000)throw new Error('Choose an image smaller than 5 MB.');
+        avatar=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('Could not read the image.'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Could not open the image.'));img.onload=()=>{const canvas=document.createElement('canvas');const scale=Math.min(1,160/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.7));};img.src=reader.result;};reader.readAsDataURL(file);});
+      }
+      onlinePlayerIdentity={name,avatar};localStorage.setItem('studyHubOnlineIdentity',JSON.stringify(onlinePlayerIdentity));
+      const preview=document.getElementById('onlineAvatarPreview');if(preview)preview.src=avatar||preview.src;
+      const namePreview=document.getElementById('onlineNamePreview');if(namePreview)namePreview.textContent=name;
+      if(status)status.textContent='Online profile saved on this browser.';
+    }catch(e){if(status)status.textContent=e.message||'Could not save online profile.';}
+}
+
+function stopOnlinePolling(){
+    if(onlinePollTimer){clearInterval(onlinePollTimer);onlinePollTimer=null;}
+    if(onlineCountdownTimer){clearInterval(onlineCountdownTimer);onlineCountdownTimer=null;}
+    onlineLastRenderKey=null;
+}
+function onlineEscape(v){return escapeHTML(String(v ?? ""));}
+function showOnlineDuel(){
+    setGameHeader(false); stopOnlinePolling();
+    if(!currentUser){
+        document.getElementById("app").innerHTML='<section class="container"><div class="page"><h2>Connecting...</h2><p>Please wait while StudyHub creates your guest session.</p></div></section>';
+        return;
+    }
+    document.getElementById("app").innerHTML=`<section class="container"><div class="page">
+      <span class="back" onclick="showHome()">← Back to StudyHub</span>
+      <h1>🌐 Online 1V1</h1><button class="secondary" onclick="showOnlineHistory()">Match History</button>
+      ${renderOnlineIdentitySettings()}
+      <p class="muted">Challenge someone anywhere. Both players create questions, including written-answer and True / False questions, then answer each other.</p>
+      <div class="form-box"><h2>Create a match</h2><p>Choose the number of questions each player will create and the time limit.</p>
+        <button onclick="showOnlineQuestionCreator()">Create Match</button></div>
+      <div class="form-box"><h2>Join a match</h2>
+        <label for="onlineJoinCode">Enter 4-digit room code</label>
+        <input id="onlineJoinCode" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" autocomplete="one-time-code">
+        <button onclick="joinOnlineMatch()">Join Match</button></div>
+      <p id="onlineStatus" class="muted"></p>
+    </div></section>`;
+}
+function showOnlineQuestionCreator(){
+    setGameHeader(false);
+    document.getElementById("app").innerHTML=`<section class="container"><div class="page">
+      <span class="back" onclick="showOnlineDuel()">← Back</span><h1>Create Online Match</h1>
+      <p>Create 5, 10, 15, 20, 25, or 30 questions. Each question can use a written answer or True / False.</p>
+      <div class="form-box"><label for="onlineQuestionCount">Questions per player</label>
+        <select id="onlineQuestionCount" onchange="renderOnlineQuestionFields()"><option value="5" selected>5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="25">25 questions</option><option value="30">30 questions</option></select>
+        <label for="onlineSeconds">Time limit per question</label>
+        <select id="onlineSeconds"><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+      <div id="onlineQuestionFields"></div>
+      <button onclick="createOnlineMatch()">Create Room</button><p id="onlineCreateStatus" class="muted"></p>
+    </div></section>`;
+    renderOnlineQuestionFields();
+}
+function renderOnlineQuestionFields(){
+    const count=Number(document.getElementById('onlineQuestionCount')?.value||5);
+    const holder=document.getElementById('onlineQuestionFields');if(!holder)return;
+    holder.innerHTML=Array.from({length:count},(_,i)=>`<div class="question"><h3>Your Question ${i+1}</h3><label for="onlineQ${i}">Question</label><textarea id="onlineQ${i}" maxlength="500" placeholder="Write question ${i+1}"></textarea><label for="onlineType${i}">Answer type</label><select id="onlineType${i}" onchange="toggleOnlineAnswerField(${i})"><option value="text">Written answer</option><option value="boolean">True / False</option></select><div id="onlineTextAnswer${i}"><label for="onlineA${i}">Correct answer</label><input id="onlineA${i}" type="text" maxlength="100" placeholder="Enter the correct answer"></div><div id="onlineTF${i}" hidden><label><input type="radio" name="onlineTF${i}" value="True"> True</label><label><input type="radio" name="onlineTF${i}" value="False"> False</label></div></div>`).join('');
+}
+function toggleOnlineAnswerField(i){const type=document.getElementById(`onlineType${i}`)?.value;const text=document.getElementById(`onlineTextAnswer${i}`),tf=document.getElementById(`onlineTF${i}`);if(text)text.hidden=type==='boolean';if(tf)tf.hidden=type!=='boolean';}
+function collectOnlineQuestions(){
+    const count=Number(document.getElementById('onlineQuestionCount')?.value||5),questions=[];
+    for(let i=0;i<count;i++){
+        const question=document.getElementById(`onlineQ${i}`)?.value.trim();
+        const type=document.getElementById(`onlineType${i}`)?.value||'text';
+        const answer=type==='boolean'?document.querySelector(`input[name="onlineTF${i}"]:checked`)?.value:document.getElementById(`onlineA${i}`)?.value.trim();
+        if(!question||!answer)throw new Error(`Please complete question ${i+1} and choose its correct answer.`);
+        questions.push({question,answer,type});
+    }
+    return questions;
+}
+async function createOnlineMatch(){
+    const status=document.getElementById('onlineCreateStatus');
+    try{
+        const questions=collectOnlineQuestions();
+        status.textContent='Creating your room...';
+        const identity=getOnlineIdentity();
+        const {data,error}=await supabaseClient.rpc('studyhub_create_match',{
+            p_questions:questions,
+            p_question_count:questions.length,
+            p_seconds:Number(document.getElementById('onlineSeconds').value),
+            p_player_name:identity.name,
+            p_player_avatar:identity.avatar
+        });
+        if(error)throw error;
+        const code=typeof data==='string'?data:data?.code;
+        if(!code)throw new Error('The room was created, but no code was returned.');
+        onlineCurrentCode=code;await openOnlineMatch(code);
+    }catch(e){console.error(e);if(status)status.textContent=e.message||'Could not create room.';}
+}
+async function joinOnlineMatch(){
+    const code=(document.getElementById('onlineJoinCode')?.value||'').replace(/\D/g,'').slice(0,4);
+    if(!/^\d{4}$/.test(code)){alert('Enter a valid 4-digit room code.');return;}
+    try{
+        const identity=getOnlineIdentity();
+        const {error}=await supabaseClient.rpc('studyhub_join_match',{p_code:code,p_player_name:identity.name,p_player_avatar:identity.avatar});
+        if(error)throw error;
+        onlineCurrentCode=code;await openOnlineMatch(code);
+    }catch(e){console.error(e);const status=document.getElementById('onlineStatus');if(status)status.textContent=e.message||'Could not join this room.';}
+}
+function toggleGuestAnswerField(i){const type=document.getElementById(`guestType${i}`)?.value;const text=document.getElementById(`guestTextAnswer${i}`),tf=document.getElementById(`guestTF${i}`);if(text)text.hidden=type==='boolean';if(tf)tf.hidden=type!=='boolean';}
+async function submitGuestOnlineQuestions(){
+    const status=document.getElementById('guestQuestionStatus');
+    try{
+        const count=Number(onlineCurrentMatch?.question_count||5),questions=[];
+        for(let i=0;i<count;i++){
+            const question=document.getElementById(`guestQ${i}`)?.value.trim();
+            const type=document.getElementById(`guestType${i}`)?.value||'text';
+            const answer=type==='boolean'?document.querySelector(`input[name="guestTF${i}"]:checked`)?.value:document.getElementById(`guestA${i}`)?.value.trim();
+            if(!question||!answer)throw new Error(`Please complete question ${i+1} and its answer.`);
+            questions.push({question,answer,type});
+        }
+        status.textContent='Submitting your questions...';
+        const {error}=await supabaseClient.rpc('studyhub_submit_questions',{p_code:onlineCurrentCode,p_questions:questions});
+        if(error)throw error;
+        await refreshOnlineMatch();
+    }catch(e){console.error(e);if(status)status.textContent=e.message||'Could not submit questions.';}
+}
+async function openOnlineMatch(code){
+    stopOnlinePolling();onlineCurrentCode=code;
+    await refreshOnlineMatch();
+    onlinePollTimer=setInterval(refreshOnlineMatch,1000);
+}
+async function refreshOnlineMatch(){
+    if(!onlineCurrentCode||!currentUser)return;
+    try{
+        const {data,error}=await supabaseClient.rpc("studyhub_get_match",{p_code:onlineCurrentCode});
+        if(error)throw error;
+        onlineCurrentMatch=data;
+        const renderKey=[data.status,data.current_index,data.my_answered,data.host_score,data.guest_score,data.guest_id,data.expires_at,data.host_questions_ready,data.guest_questions_ready,data.countdown_started_at,data.opponent_answered,data.round_answers].join("|");
+        if(renderKey!==onlineLastRenderKey){onlineLastRenderKey=renderKey;renderOnlineMatch(data);}
+        updateOnlineCountdown(data);
+    }catch(e){
+        console.error("Online match refresh failed:",e);stopOnlinePolling();
+        setGameHeader(false);
+        document.getElementById("app").innerHTML=`<section class="container"><div class="page"><h2>Connection problem</h2><p>${onlineEscape(e.message)}</p><button onclick="showOnlineDuel()">Back</button></div></section>`;
+    }
+}
+function updateOnlineCountdown(m){
+    if(onlineCountdownTimer){clearInterval(onlineCountdownTimer);onlineCountdownTimer=null;}
+    const tick=()=>{
+        const el=document.getElementById('onlineCountdown');if(!el)return;
+        if(m.status==='countdown'&&m.countdown_started_at){
+            el.textContent=Math.max(0,10-Math.floor((Date.now()-new Date(m.countdown_started_at).getTime())/1000));
+        }else if(m.status==='playing'&&m.expires_at){
+            el.textContent=Math.max(0,Math.ceil((new Date(m.expires_at).getTime()-Date.now())/1000))+'s';
+        }
+    };
+    tick();if(m.status==='playing'||m.status==='countdown')onlineCountdownTimer=setInterval(tick,250);
+}
+function profileBadge(name,avatar,small=false){
+    const size=small?44:58;
+    const image=avatar?`<img src="${avatar}" alt="" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover">`:
+      `<div style="width:${size}px;height:${size}px;border-radius:50%;display:grid;place-items:center;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:${small?18:22}px">${onlineEscape((name||'P').slice(0,1).toUpperCase())}</div>`;
+    return `<div style="display:flex;align-items:center;gap:10px;justify-content:center">${image}<b>${onlineEscape(name||'Player')}</b></div>`;
+}
+async function showOnlineHistory(){
+    setGameHeader(false); stopOnlinePolling();
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showOnlineDuel()">← Back</span><h1>Match History</h1><p>Loading your completed online matches...</p><div id="onlineHistoryList"></div></div></section>`;
+    try{
+        const {data,error}=await supabaseClient.from('studyhub_online_match_history')
+          .select('*').eq('player_id',currentUser.id).order('played_at',{ascending:false}).limit(50);
+        if(error)throw error;
+        const holder=document.getElementById('onlineHistoryList');
+        if(!data?.length){holder.innerHTML='<p class="muted">No completed matches yet. Play your first Online 1V1!</p>';return;}
+        holder.innerHTML=data.map(x=>{
+            const won=x.result==='win',draw=x.result==='draw';
+            return `<div class="form-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div><b>${onlineEscape(x.opponent_name||'Opponent')}</b><p class="muted">${new Date(x.played_at).toLocaleString()}</p>
+              <p>${x.my_score} - ${x.opponent_score}</p></div>
+              <b style="color:${won?'#16a34a':draw?'#d97706':'#dc2626'}">${won?'WIN':draw?'DRAW':'LOSS'}</b>
+            </div>`;
+        }).join('');
+    }catch(e){document.getElementById('onlineHistoryList').textContent='Could not load match history: '+e.message;}
+}
+function renderOnlineMatch(m){
+    setGameHeader(true);
+    const app=document.getElementById("app"),isHost=m.host_id===currentUser.id;
+    const myName=isHost?m.host_name:m.guest_name,otherName=isHost?m.guest_name:m.host_name;
+    const myAvatar=isHost?m.host_avatar:m.guest_avatar,otherAvatar=isHost?m.guest_avatar:m.host_avatar;
+    const myScore=isHost?m.host_score:m.guest_score,otherScore=isHost?m.guest_score:m.host_score;
+    const scoreLine=`<div class="versus-grid">
+      <div class="score-card">${profileBadge(m.host_name,m.host_avatar)}<h1>${m.host_score}</h1><p>points</p></div>
+      <div class="score-card">${profileBadge(m.guest_name||'Player 2',m.guest_avatar)}<h1>${m.guest_score}</h1><p>points</p></div>
+    </div>`;
+    if(m.status==="waiting"){
+        app.innerHTML=`<section class="container"><div class="page"><h1>Waiting for opponent</h1>${profileBadge(m.host_name,m.host_avatar)}
+          <p>Share this 4-digit room code:</p><h1 style="letter-spacing:8px;color:#3157d5">${onlineEscape(m.code)}</h1>
+          <button onclick="copyOnlineCode('${onlineEscape(m.code)}')">Copy Room Code</button>
+          <p class="muted">Your opponent will join and create ${m.question_count} questions.</p><button class="secondary" onclick="showOnlineDuel()">Cancel / Back</button></div></section>`;return;
+    }
+    if(m.status==="guest_setup"){
+        app.innerHTML=isHost?`<section class="container"><div class="page"><h1>Waiting for opponent's questions</h1>${scoreLine}<p>${onlineEscape(otherName||'Opponent')} is preparing ${m.question_count} questions.</p></div></section>`:
+        `<section class="container"><div class="page"><h1>Create Your Questions</h1>${scoreLine}<p>Write ${m.question_count} questions and answers.</p><div id="guestQuestionFields"></div><button onclick="submitGuestOnlineQuestions()">Submit Questions</button><p id="guestQuestionStatus" class="muted"></p></div></section>`;
+        if(!isHost){const holder=document.getElementById('guestQuestionFields');holder.innerHTML=Array.from({length:Number(m.question_count)},(_,i)=>`<div class="question"><h3>Question ${i+1}</h3><label>Question</label><textarea id="guestQ${i}" maxlength="500"></textarea><label>Answer type</label><select id="guestType${i}" onchange="toggleGuestAnswerField(${i})"><option value="text">Written answer</option><option value="boolean">True / False</option></select><div id="guestTextAnswer${i}"><label>Correct answer</label><input id="guestA${i}" maxlength="100"></div><div id="guestTF${i}" hidden><label><input type="radio" name="guestTF${i}" value="True"> True</label><label><input type="radio" name="guestTF${i}" value="False"> False</label></div></div>`).join('');}
+        return;
+    }
+    if(m.status==="countdown"){
+        app.innerHTML=`<section class="container"><div class="page"><h1>Get Ready!</h1>${scoreLine}<h1 id="onlineCountdown" class="timer">10</h1><p>Both players start together.</p></div></section>`;return;
+    }
+    if(m.status==="finished"){
+        stopOnlinePolling();
+        const result=m.host_score===m.guest_score?"It's a tie!":(m.host_score>m.guest_score?m.host_name:m.guest_name)+" wins!";
+        app.innerHTML=`<section class="container"><div class="page"><h1>🏁 Match Complete</h1><h2>${onlineEscape(result)}</h2>${scoreLine}
+          <p class="muted">Correct: +20 points. Wrong or timeout: -5 points.</p>
+          <button onclick="showOnlineDuel()">Play Again</button><button class="secondary" onclick="showOnlineHistory()">View Match History</button></div></section>`;return;
+    }
+    const idx=Number(m.current_index||0),q=m.my_question||{};
+    const mySubmitted=Boolean(m.my_answered),oppSubmitted=Boolean(m.opponent_answered);
+    app.innerHTML=`<section class="container"><div class="page">
+      ${scoreLine}<p class="muted">Room ${onlineEscape(m.code)} · Round ${idx+1} of ${m.question_count}</p>
+      <h1 id="onlineCountdown" class="timer">${Number(m.seconds_remaining||m.seconds_per_question)}s</h1>
+      <div class="player-turn"><p class="muted">YOUR QUESTION</p><h2>${onlineEscape(q.question||'Loading your question...')}</h2></div>
+      ${mySubmitted?`<div class="form-box"><h3>Answer submitted</h3><p>Waiting for your opponent to submit their answer.</p></div>`:
+      ((q.type==='boolean'||q.answer_type==='boolean'||['true','false'].includes(String(q.answer||'').toLowerCase()))?`<p>Choose your answer:</p><label><input type="radio" name="onlineAnswerTF" value="True"> True</label><label><input type="radio" name="onlineAnswerTF" value="False"> False</label><button onclick="submitOnlineAnswer()">Submit Answer</button>`:`<label for="onlineAnswer">Your answer</label><input id="onlineAnswer" type="text" maxlength="100" placeholder="Enter your answer"><button onclick="submitOnlineAnswer()">Submit Answer</button>`)}
+      <p class="muted">${oppSubmitted?'Your opponent has submitted.':'Your opponent is answering their question.'}</p>
+      <p>Correct: +20 points · Wrong or time up: -5 points</p>
+    </div></section>`;
+}
+
+function copyOnlineCode(code){
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>alert("Room code copied."));
+    else alert("Room code: "+code);
+}
+async function submitOnlineAnswer(){
+    const answer=document.querySelector("input[name='onlineAnswerTF']:checked")?.value||document.getElementById("onlineAnswer")?.value.trim();
+    if(!answer){alert("Choose or enter your answer first.");return;}
+    try{
+        const {data,error}=await supabaseClient.rpc("studyhub_submit_answer",{p_code:onlineCurrentCode,p_answer:answer});
+        if(error)throw error;
+        if(data?.correct===true)alert("Correct! +20 points");
+        else alert("Incorrect! -5 points");
+        await refreshOnlineMatch();
+    }catch(e){alert(e.message||"Could not submit your answer.");}
+}
+
+function showDuelSetup(){
+    setGameHeader(false);
+    if(duelTimer){clearInterval(duelTimer);duelTimer=null;}
+    duelDraft=null;
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page"><span class="back" onclick="showHome()">← Back to StudyHub</span><h1>⚔️ 1V1 Question Battle</h1><p class="muted">Both players create the selected number of questions. Each player then answers the other player's questions. 1V1 does not affect RP, XP, rank, or level.</p>
+    <div class="versus-grid"><div><h3>Player 1</h3><input id="duelName1" type="text" value="Player 1" maxlength="18" placeholder="Player 1 name"></div><div><h3>Player 2</h3><input id="duelName2" type="text" value="Player 2" maxlength="18" placeholder="Player 2 name"></div></div>
+    <label>Time limit per question</label><select id="duelTime"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="25">25 seconds</option><option value="30">30 seconds</option></select>
+    <label>Questions each player creates</label><select id="duelQuestionCount"><option value="5">5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="25">25 questions</option><option value="30">30 questions</option></select>
+    <p class="muted">Each player creates the selected number of questions. The match contains twice that number of turns.</p>
+    <button onclick="beginDuelCreation()">Create Questions</button></div></section>`;
+}
+function beginDuelCreation(){
+    const name1=document.getElementById('duelName1').value.trim()||'Player 1';
+    const name2=document.getElementById('duelName2').value.trim()||'Player 2';
+    const seconds=Number(document.getElementById('duelTime').value);
+    const questionCount=Number(document.getElementById('duelQuestionCount').value);
+    duelDraft={names:[name1,name2],seconds,questionCount,questions:[[],[]],creator:0};
+    renderDuelCreation();
+}
+function renderDuelCreation(){
+    setGameHeader(true);
+    const player=duelDraft.creator;
+    const count=duelDraft.questions[player].length;
+    const app=document.getElementById('app');
+    if(count>=duelDraft.questionCount){
+        if(player===0){duelDraft.creator=1;renderDuelCreation();return;}
+        startManualDuel();return;
+    }
+    app.innerHTML=`<section class="container"><div class="page"><h1>Question Creation</h1><div class="player-turn"><h2>${escapeHTML(duelDraft.names[player])}, create your question</h2><p>Question ${count+1} of ${duelDraft.questionCount}</p></div>
+    <label>Write your question</label><textarea id="manualDuelQuestion" placeholder="Type your question here..."></textarea>
+    <label>Correct answer</label><input id="manualDuelAnswer" type="text" placeholder="Type the exact correct answer">
+    <p class="muted">Keep your answer private. Your opponent will see the question, but not the answer.</p>
+    <button onclick="saveManualDuelQuestion()">Save Question ${count+1}</button></div></section>`;
+}
+function saveManualDuelQuestion(){
+    const q=document.getElementById('manualDuelQuestion').value.trim();
+    const a=document.getElementById('manualDuelAnswer').value.trim();
+    if(!q||!a){alert('Please enter both the question and its correct answer.');return;}
+    duelDraft.questions[duelDraft.creator].push({q,answer:a});
+    renderDuelCreation();
+}
+function startManualDuel(){
+    const rounds=[];
+    for(let i=0;i<duelDraft.questionCount;i++){
+        rounds.push({question:duelDraft.questions[1][i],answering:0,author:1});
+        rounds.push({question:duelDraft.questions[0][i],answering:1,author:0});
+    }
+    duelState={names:duelDraft.names,scores:[0,0],seconds:duelDraft.seconds,round:0,rounds:shuffle(rounds),questionCount:duelDraft.questionCount,timeLeft:duelDraft.seconds,answered:false};
+    duelDraft=null;
+    renderDuelTurn();
+}
+function renderDuelTurn(){
+    setGameHeader(true);
+    if(duelTimer){clearInterval(duelTimer);duelTimer=null;}
+    if(duelState.round>=duelState.rounds.length){showDuelResults();return;}
+    const turn=duelState.rounds[duelState.round];
+    const player=turn.answering,q=turn.question;
+    duelState.timeLeft=duelState.seconds;duelState.answered=false;
+    document.getElementById('app').innerHTML=`<section class="container"><div class="page"><div class="versus-grid"><div class="score-card"><h3>${escapeHTML(duelState.names[0])}</h3><h2>${duelState.scores[0]}</h2></div><div class="score-card"><h3>${escapeHTML(duelState.names[1])}</h3><h2>${duelState.scores[1]}</h2></div></div>
+    <div class="player-turn"><h2>Turn ${duelState.round+1} of ${duelState.rounds.length}</h2><h3>${escapeHTML(duelState.names[player])}, your turn to answer</h3><p class="muted">Question by ${escapeHTML(duelState.names[turn.author])}</p><p class="timer" id="duelClock">${duelState.timeLeft}s</p></div>
+    <div class="question"><h3>${escapeHTML(q.q)}</h3><label for="duelTypedAnswer">Your answer</label><input id="duelTypedAnswer" type="text" placeholder="Type your answer" autocomplete="off"><button onclick="submitTypedDuelAnswer()">Submit Answer</button></div><p class="muted">Correct answer: +1 point. Incorrect answer or timeout: 0 points.</p></div></section>`;
+    const field=document.getElementById('duelTypedAnswer');
+    field.addEventListener('keydown',e=>{if(e.key==='Enter')submitTypedDuelAnswer();});
+    duelTimer=setInterval(()=>{duelState.timeLeft--;const clock=document.getElementById('duelClock');if(clock)clock.textContent=duelState.timeLeft+'s';if(duelState.timeLeft<=0){clearInterval(duelTimer);duelTimer=null;finishTypedDuelAnswer('');}},1000);
+}
+function submitTypedDuelAnswer(){
+    if(!duelState||duelState.answered)return;
+    const field=document.getElementById('duelTypedAnswer');
+    finishTypedDuelAnswer(field?field.value.trim():'');
+}
+function finishTypedDuelAnswer(value){
+    if(!duelState||duelState.answered)return;
+    duelState.answered=true;
+    if(duelTimer){clearInterval(duelTimer);duelTimer=null;}
+    const turn=duelState.rounds[duelState.round];
+    const player=turn.answering;
+    const expected=turn.question.answer.trim();
+    const correct=value.trim().toLocaleLowerCase()===expected.toLocaleLowerCase();
+    if(correct)duelState.scores[player]++;
+    const app=document.getElementById('app');
+    app.innerHTML=`<section class="container"><div class="page"><h2>${correct?'Correct! +1 point':(value?'Incorrect answer':'Time is up!')}</h2><p>Your answer: <b>${escapeHTML(value||'No answer')}</b></p><p>Correct answer: <b>${escapeHTML(expected)}</b></p><div class="versus-grid"><div class="score-card"><h3>${escapeHTML(duelState.names[0])}</h3><h2>${duelState.scores[0]}</h2></div><div class="score-card"><h3>${escapeHTML(duelState.names[1])}</h3><h2>${duelState.scores[1]}</h2></div></div><button onclick="nextDuelTurn()">Next Turn</button></div></section>`;
+}
+function nextDuelTurn(){duelState.round++;renderDuelTurn();}
+function showDuelResults(){
+    setGameHeader(true);
+    const [a,b]=duelState.scores;
+    const winner=a===b?'It is a tie!':`${escapeHTML(duelState.names[a>b?0:1])} wins!`;
+    document.getElementById('app').innerHTML=`<section class="container"><div class="page"><h1>🏁 Match Complete!</h1><h2>${winner}</h2><div class="versus-grid"><div class="score-card"><h3>${escapeHTML(duelState.names[0])}</h3><h1>${a}</h1></div><div class="score-card"><h3>${escapeHTML(duelState.names[1])}</h3><h1>${b}</h1></div></div><button onclick="showDuelSetup()">Play Again</button><button class="secondary" onclick="showHome()">Home</button></div></section>`;
+}
+
+// Supabase connection and account authentication
+const SUPABASE_URL = "https://pqeytwtthqnrnuvwlaus.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_gOwQGxK0sBHVcmh0-MdJcg_BRqLcqKa";
+
+/*
+  STUDYHUB EMAIL CONFIRMATION REDIRECT
+
+  For VS Code Live Server, keep this as it is and add the matching URL
+  to Supabase Authentication > URL Configuration > Redirect URLs.
+
+  If you later host StudyHub online, replace the value below with your
+  actual website address, for example:
+  const STUDYHUB_REDIRECT_URL = "https://your-studyhub-site.netlify.app/";
+
+  Do not use localhost or 127.0.0.1 for a website hosted online.
+*/
+const STUDYHUB_REDIRECT_URL = window.location.origin + window.location.pathname;
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY,
+    {
+        auth: {
+            flowType: "pkce",
+            autoRefreshToken: true,
+            persistSession: true,
+            detectSessionInUrl: true
+        }
+    }
+);
+let currentUser = null;
+
+function renderAuth(message="") {
+    document.getElementById("siteHeader").hidden = true;
+    document.getElementById("siteFooter").hidden = true;
+    document.body.classList.add("auth-only");
+    document.getElementById("app").innerHTML = `<section class="auth-wrap"><div class="auth-card"><div class="logo">StudyHub<span style="color:#17233b">.</span></div><h1>Connecting to StudyHub</h1><p>${escapeHTML(message || 'Creating your private guest session. No username, email, or password is needed.')}</p><div class="auth-actions"><button onclick="initializeStudyHubAuth(true)">Try Again</button></div></div></section>`;
+}
+async function enterStudyHub() {
+    if (!currentUser) return;
+    document.getElementById("siteHeader").hidden = false;
+    document.getElementById("siteFooter").hidden = false;
+    document.body.classList.remove("auth-only");
+    showHome();
+}
+async function signOutStudyHub() {
+    alert('StudyHub uses an automatic guest session. You do not need to sign out to use the website.');
+}
+async function initializeStudyHubAuth(forceNew=false) {
+    renderAuth('Connecting to StudyHub...');
+    try {
+      let {data,error}=await supabaseClient.auth.getSession();
+      if(error)throw error;
+      currentUser=(!forceNew?data.session?.user:null)||null;
+      if(!currentUser){
+        const result=await supabaseClient.auth.signInAnonymously();
+        if(result.error)throw result.error;
+        currentUser=result.data.user;
+      }
+      if(!currentUser)throw new Error('Could not create a guest session.');
+      await enterStudyHub();
+      supabaseClient.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;if(event==='SIGNED_OUT')initializeStudyHubAuth();});
+    }catch(error){console.error('StudyHub guest connection error:',error);renderAuth(error.message||'Could not connect. Check your internet and try again.');}
+}
+
+loadData();
+loadProfile();
+initializeStudyHubAuth();
+</script>
+
+</body>
+</html>
+
+
+
+<style id="notes-requested-fixes">
+#notesEditorPanel{--note-tool-scale:1}
+#notesEditorPanel .note-toolbar button,#notesEditorPanel .note-paper-controls button,#notesEditorPanel .note-toolbar label,#notesEditorPanel .note-paper-controls label{transform-origin:left center}
+#notesEditorPanel .note-toolbar-size input[type=range]{width:min(220px,24vw)}
+#notesEditorPanel .note-toolbar-size span{min-width:42px}
+#notesEditorPanel .format-toggle.active-tool,#notesEditorPanel #noteHighlightBtn.active-tool{background:#1557c0!important;color:#fff!important;box-shadow:0 0 0 2px #8bb8ff inset,0 2px 7px #173e7c45!important}
+#notesEditorPanel .font-size-control select{width:auto;min-width:58px;margin:0;padding:3px 5px;border:0;background:#fff;color:#17233b;border-radius:5px}
+#notesEditorPanel .note-toolbar-size input{accent-color:#2563eb}
+
+/* Notes Studio compact header: keep the main task area within the first ~85px. */
+#notesEditorPanel .note-editor-top{min-height:34px;margin:0 0 3px!important;gap:6px!important;flex-wrap:nowrap!important;}
+#notesEditorPanel .note-title{font-size:18px!important;min-width:120px;max-width:230px;padding:3px 7px!important;color:#17233b!important;background:#fff!important;border:1px solid #94a3b8!important;border-radius:7px!important;}
+#notesEditorPanel .note-top-actions{gap:4px!important;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;}
+#notesEditorPanel .note-top-actions button{font-size:11px!important;padding:5px 7px!important;min-height:27px!important;margin:0!important;}
+#notesEditorPanel #noteMetaFields{display:none!important;}
+#notesEditorPanel #noteFormatToolbar{height:42px;min-height:42px;max-height:42px;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;white-space:nowrap;align-items:center;margin:2px 0 0!important;padding:4px 6px!important;gap:5px!important;scrollbar-width:thin;}
+#notesEditorPanel #noteFormatToolbar button,#notesEditorPanel #noteFormatToolbar label{flex:0 0 auto;font-size:12px!important;min-height:30px!important;padding:4px 8px!important;margin:0!important;}
+#notesEditorPanel #noteFormatToolbar input[type=color]{width:25px!important;height:23px!important;}
+#notesEditorPanel #notePaperToolbar,#notesEditorPanel #noteDrawingToolbar{display:none!important;margin:2px 0!important;padding:5px 7px!important;max-height:40px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap!important;white-space:nowrap;}
+#notesEditorPanel #notePaperToolbar.note-subtoolbar-open,#notesEditorPanel #noteDrawingToolbar.note-subtoolbar-open{display:flex!important;align-items:center;}
+#notesEditorPanel .note-subtoolbar-toggle.active-tool{background:#1746bd!important;color:#fff!important;box-shadow:0 0 0 2px #93c5fd!important;}
+#notesEditorPanel .note-toolbar-size{display:flex!important;align-items:center;gap:5px;padding:1px 6px!important;min-height:19px!important;font-size:10px!important;}
+#notesEditorPanel .note-toolbar-size input{width:90px!important;height:12px;}
+#notesEditorPanel .note-toolbar-size button{font-size:10px!important;padding:2px 6px!important;min-height:19px!important;}
+#notesEditorPanel .paper-scroll{margin-top:3px;}
+.notes-editor:fullscreen #notesEditorPanel .note-editor-top{min-height:30px!important;}
+.notes-editor:fullscreen #notesEditorPanel #noteFormatToolbar{height:40px;min-height:40px;max-height:40px;}
+.notes-editor:fullscreen #notesEditorPanel .note-toolbar-size{min-height:17px!important;}
+@media(max-width:700px){#notesEditorPanel .note-editor-top{flex-wrap:wrap!important;}#notesEditorPanel #noteFormatToolbar{height:44px;min-height:44px;max-height:44px;}#notesEditorPanel .note-title{max-width:100%;}}
+
+#notesEditorPanel #noteFormatToolbar .format-toggle.active-tool,#notesEditorPanel #noteHighlightBtn.active-tool{background:#1557c0!important;color:#fff!important;border-color:#0b3f99!important;box-shadow:0 0 0 2px #93c5fd inset,0 2px 7px #173e7c55!important}
+#notesEditorPanel #noteFormatToolbar button:focus-visible{outline:2px solid #60a5fa!important;outline-offset:2px}
+</style>
